@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = CASES[slug];
   if (!c) return {};
   const description = c.one.length > 180 ? c.one.slice(0, c.one.lastIndexOf(' ', 177)) + '…' : c.one;
-  const image = c.cover || c.poster || '/media/og.png';
+  const image = `/media/og/${slug}.jpg`;
   return {
     title: `${c.n} | Sanyam Sharma`,
     description,

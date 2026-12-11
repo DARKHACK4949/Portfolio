@@ -1,6 +1,44 @@
 {
   "headers": [
-    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }] }
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/project/massaed",
+      "destination": "/work/sline-services",
+      "permanent": true
+    },
+    {
+      "source": "/project/tathasthu",
+      "destination": "/work/tathasthu",
+      "permanent": true
+    },
+    {
+      "source": "/project/arcgrow",
+      "destination": "/work/arcgrow",
+      "permanent": true
+    },
+    {
+      "source": "/project/:path*",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
