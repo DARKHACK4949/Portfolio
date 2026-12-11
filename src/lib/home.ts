@@ -8,21 +8,22 @@ export function initHome() {
 
 const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-/* photography: crossfade every few seconds while visible; swipe, arrows, dots or arrow keys to move */
-(()=>{const box=document.querySelector('.bx.photo');if(!box)return;const im=[...box.querySelectorAll('.ph-st img')],dt=[...box.querySelectorAll('.ph-d button')];let i=0,t=null,vis=false,hov=false;
+/* photography: plays on its own like Apple's galleries. The active dot fills as a timer and the photo moves on when it is full;
+   pointing at it, scrolling away or a reduced-motion setting pauses it. Swipe, arrows, dots or arrow keys move it by hand. */
+(()=>{const box=document.querySelector('.bx.photo');if(!box)return;const im=[...box.querySelectorAll('.ph-st img')],dt=[...box.querySelectorAll('.ph-d button')];let i=0,vis=false,hov=false;
 const go=n=>{im[i].classList.remove('on');dt[i].removeAttribute('aria-current');i=(n+im.length)%im.length;im[i].classList.add('on');dt[i].setAttribute('aria-current','true')};
-const run=()=>{clearInterval(t);if(vis&&!hov&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),4500)};
-const step=d=>{go(i+d);run()};
-dt.forEach((d,k)=>d.addEventListener('click',()=>{go(k);run()}));
-box.querySelector('.ph-prev').addEventListener('click',()=>step(-1));
-box.querySelector('.ph-next').addEventListener('click',()=>step(1));
-box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+const run=()=>box.classList.toggle('paused',!vis||hov);
+dt.forEach((d,k)=>{d.addEventListener('click',()=>go(k));d.addEventListener('animationend',e=>{if(e.pseudoElement==='::after'&&k===i)go(i+1)})});
+box.querySelector('.ph-prev').addEventListener('click',()=>go(i-1));
+box.querySelector('.ph-next').addEventListener('click',()=>go(i+1));
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}});
 /* a horizontal swipe changes the photo; a vertical one still scrolls the page */
 let sx=0,sy=0,tracking=false;const st=box.querySelector('.ph-st');
 st.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;tracking=true;sx=e.clientX;sy=e.clientY});
-st.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)step(dx<0?1:-1)});
+st.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)go(i+(dx<0?1:-1))});
 st.addEventListener('pointercancel',()=>{tracking=false});
 box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hov=true;run()}});box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hov=false;run()}});
+box.classList.add('paused');
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)im.forEach(x=>x.loading='eager');run()},{threshold:.3}).observe(box)})();
 
 
