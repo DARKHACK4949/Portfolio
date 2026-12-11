@@ -1,0 +1,151 @@
+import type { CSSProperties } from 'react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { CASES, ORDER, type CaseStudy, type Media } from '@/data/cases';
+import { Bar, Sheet, FilmDialog, InspectOverlay, Colophon } from '@/components/Chrome';
+import CaseEffects from '@/components/CaseEffects';
+import '@/styles/case.css';
+
+/* A case study always opens at its start; only the back button keeps a scroll position. */
+const OPEN_AT_TOP = `{let nt='navigate';try{nt=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate'}catch(e){}if(nt!=='back_forward'){try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);addEventListener('pagehide',()=>{try{history.scrollRestoration='auto'}catch(e){}})}}`;
+
+export function generateStaticParams() {
+  return ORDER.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const c = CASES[slug];
+  if (!c) return {};
+  const description = c.one.length > 180 ? c.one.slice(0, c.one.lastIndexOf(' ', 177)) + '…' : c.one;
+  const image = c.cover || c.poster || '/media/og.png';
+  return {
+    title: `${c.n} | Sanyam Sharma`,
+    description,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: { type: 'article', url: `https://sanyam.space/work/${slug}`, title: `${c.n}, a case study by Sanyam Sharma`, description, images: [image] },
+  };
+}
+
+function Figure({ m, name }: { m: Media; name: string }) {
+  if (m.t === 'web')
+    return (
+      <figure>
+        <div className="panel web">
+          <div className="win">
+            <div className="win-bar" aria-hidden="true"><i /><i /><i /><span>{name}</span></div>
+            <img src={m.src} alt={m.cap} loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <figcaption>{m.cap}</figcaption>
+      </figure>
+    );
+  if (m.t === 'phones' && m.img)
+    return (
+      <figure>
+        <img className="shot" src={m.img} alt={m.cap} loading="lazy" decoding="async" />
+        <figcaption>{m.cap}</figcaption>
+      </figure>
+    );
+  if (m.t === 'phones')
+    return (
+      <figure>
+        <div className="panel phones">{(m.src || []).map((s) => <img key={s} src={s} alt="" loading="lazy" decoding="async" />)}</div>
+        <figcaption>{m.cap}</figcaption>
+      </figure>
+    );
+  return (
+    <figure>
+      <div className="panel slot">Add: {m.cap}</div>
+      <figcaption>{m.cap}</figcaption>
+    </figure>
+  );
+}
+
+function Cover({ c }: { c: CaseStudy }) {
+  if (c.vid)
+    return (
+      <figure className="cs-cover vid">
+        <video src={c.vid} poster={c.poster} playsInline preload="metadata" aria-label={c.vidLabel || 'Explainer film'} />
+        <button className="vplay" type="button" aria-label={`Play the ${c.vidLabel || 'film'}`}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+          <span>Watch the explainer</span><em>1:29</em>
+        </button>
+      </figure>
+    );
+  if (c.mac)
+    return (
+      <figure className="cs-cover dev">
+        <img className={`d-mac${c.macd ? ' th-l' : ''}`} src={c.mac} alt="" decoding="async" />
+        {c.macd && <img className="d-mac th-d" src={c.macd} alt="" decoding="async" />}
+        {c.ph && <img className="d-ph" src={c.ph} alt="" decoding="async" />}
+      </figure>
+    );
+  return <figure className="cs-cover">{c.cover && <img src={c.cover} alt="" decoding="async" />}</figure>;
+}
+
+export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const c = CASES[slug];
+  if (!c) notFound();
+  const i = ORDER.indexOf(slug);
+  const nextSlug = ORDER[(i + 1) % ORDER.length];
+  const next = CASES[nextSlug];
+  const backTo = ['psquare-ds', 'era'].includes(slug) ? 'foundation' : 'surface';
+
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: OPEN_AT_TOP }} />
+      <Bar home={false} />
+      <Sheet home={false} />
+      <main id="top" className="wrap cs" tabIndex={-1} data-slug={slug} style={{ '--tint': c.tint } as CSSProperties}>
+        <a className="cs-back" href={`/#${backTo}`} id="back">Back to work</a>
+        <h1>
+          {c.n.split(' ').map((w, k) => (
+            <span key={k}>
+              {k > 0 && ' '}
+              <span className="cs-wd"><span style={{ '--dl': `${(0.08 + k * 0.06).toFixed(2)}s` } as CSSProperties}>{w}</span></span>
+            </span>
+          ))}
+        </h1>
+        <p className="cs-one">{c.one}</p>
+        <dl className="cs-facts">
+          {c.facts.map(([t, d]) => (
+            <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
+          ))}
+        </dl>
+        {(c.film || c.link) && (
+          <div className="cs-acts">
+            {c.film && <button className="ln" type="button" id="playfilm" data-film={c.film}>Watch the film</button>}
+            {c.link && <a className="ln" href={c.link[0]} target="_blank" rel="noopener">{c.link[1]}</a>}
+          </div>
+        )}
+        <Cover c={c} />
+        {c.s.map((s) => (
+          <section className="cs-sec" key={s.h}>
+            <div className="cs-row">
+              <h2>{s.h}</h2>
+              <div>
+                {s.lead && <p className="lead">{s.lead}</p>}
+                {s.items && (
+                  <ul>{s.items.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
+                )}
+                {s.note && <p className="note">{s.note}</p>}
+              </div>
+            </div>
+            {s.media && <div className="cs-media">{s.media.map((m) => <Figure key={m.cap} m={m} name={c.n} />)}</div>}
+          </section>
+        ))}
+        <a className="cs-next" href={`/work/${nextSlug}`}><span>Next</span><b>{next.n}</b></a>
+        <footer className="cs-foot">
+          <p>© 2026 Sanyam Sharma · Updated December 2026</p>
+          <Colophon />
+          <a className="ln" href="#top" id="totop">Back to top</a>
+        </footer>
+      </main>
+      <FilmDialog />
+      <InspectOverlay />
+      <CaseEffects />
+    </>
+  );
+}
