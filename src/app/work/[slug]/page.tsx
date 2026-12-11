@@ -76,12 +76,12 @@ function Cover({ c }: { c: CaseStudy }) {
   if (c.mac)
     return (
       <figure className="cs-cover dev">
-        <img className={`d-mac${c.macd ? ' th-l' : ''}`} src={c.mac} alt="" decoding="async" />
-        {c.macd && <img className="d-mac th-d" src={c.macd} alt="" decoding="async" />}
-        {c.ph && <img className="d-ph" src={c.ph} alt="" decoding="async" />}
+        <img className={`d-mac${c.macd ? ' th-l' : ''}`} src={c.mac} alt="" decoding="async" fetchPriority="high" />
+        {c.macd && <img className="d-mac th-d" src={c.macd} alt="" decoding="async" fetchPriority="high" />}
+        {c.ph && <img className="d-ph" src={c.ph} alt="" decoding="async" fetchPriority="high" />}
       </figure>
     );
-  return <figure className="cs-cover">{c.cover && <img src={c.cover} alt="" decoding="async" />}</figure>;
+  return <figure className="cs-cover">{c.cover && <img src={c.cover} alt="" decoding="async" fetchPriority="high" />}</figure>;
 }
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
