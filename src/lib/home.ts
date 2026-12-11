@@ -109,6 +109,10 @@ root.classList.add('js');
 (()=>{const done=new Set();const warm=href=>{if(done.has(href))return;done.add(href);const l=document.createElement('link');l.rel='prefetch';l.href=href;document.head.append(l)};
 document.querySelectorAll('.tile[href^="/work/"]').forEach(t=>{const h=t.getAttribute('href');t.addEventListener('pointerenter',()=>warm(h),{passive:true});t.addEventListener('touchstart',()=>warm(h),{passive:true});t.addEventListener('focus',()=>warm(h))})})();
 
+/* arriving on a section link (like "Back to work"): the browser has already jumped there, so tidy the address bar.
+   Keeping /#surface in the URL would also stop a reload from starting fresh with the preloader. */
+if(location.hash){const id=location.hash;addEventListener('load',()=>{const t=document.querySelector(id);if(t&&Math.abs(t.getBoundingClientRect().top)>innerHeight)t.scrollIntoView();history.replaceState(history.state,'',location.pathname+location.search)},{once:true});if(document.readyState==='complete')dispatchEvent(new Event('load'))}
+
 /* back to top, smooth when we can */
 document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();if(lenis&&!reduce)lenis.scrollTo(0,{duration:1.6});else scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
 
