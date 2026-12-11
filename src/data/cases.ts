@@ -187,11 +187,11 @@ export const CASES: Record<string, CaseStudy> = {
    items:[['The fork','Copying a component instead of tokenising the value that differs.'],['The flag','Brand conditionals inside components, so every new brand means editing every component.'],['The quiet accessibility hole','One accent passes contrast and the next does not, with no check.'],['The documentation lie','Docs show one brand and leave the others guessing.']],
    note:'a component is allowed to know something it should not'},
   {h:'Three token layers',lead:'Primitives hold raw values. Brand re-points primitives per brand. Semantics re-point brand per colour mode, and they are the only layer components may read. No component contains a hex value, a pixel radius or a raw spacing number, so adding a brand is a data change, not a code change.',
-   items:[['From Figma, never by hand','762 Figma variables across three collections generate 1,505 CSS custom properties for six brand and mode combinations.'],['The build refuses drift','If any reference does not resolve, the build fails, which keeps Figma and code in sync.']]},
+   items:[['From Figma, never by hand','762 Figma variables across three collections generate 1,505 CSS custom properties for six brand and mode combinations.'],['The build refuses drift','If any reference does not resolve, the build fails, which keeps Figma and code in sync.']],
+   media:[{t:'web',src:'/media/case/era_button_brands.webp',cap:'The same Button in Iris, Cyan and Jade. Only the tokens change.'}]},
   {h:'The audit',lead:'A live audit checks the computed colour of every text and background pair, per brand and mode. The first run failed 10 of 23 pairs, and both causes were in the tokens, not the components. Now all 138 pass AA.',
    note:'verify what the browser draws, not the configuration'},
-  {h:'What I would change',items:[['Audit contrast earlier','It was the most valuable work and I built it last.'],['Decide the token set deliberately','About 40 brand role tokens are unused, and unused tokens teach people that tokens are optional.']],
-   media:[{t:'slot',cap:'Storybook: one Button, three brands'}]}
+  {h:'What I would change',items:[['Audit contrast earlier','It was the most valuable work and I built it last.'],['Decide the token set deliberately','About 40 brand role tokens are unused, and unused tokens teach people that tokens are optional.']]}
  ]}
 };
 export const ORDER = ['sline-sales','sline-services','tathasthu','arcgrow','slinetech','psquare-web','psquare-ds','era'];
