@@ -91,7 +91,6 @@ a{color:inherit}
 /* surface: projects as covers */
 .pile{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(16px,2.4vw,32px);row-gap:clamp(64px,8vw,112px)}
 .tile{display:block;text-decoration:none;color:inherit;cursor:pointer}
-@view-transition{navigation:auto}
 .tile{position:relative;isolation:isolate}
 button.tile{appearance:none;border:0;padding:0;margin:0;background:none;font:inherit;text-align:left;width:100%}
 .bands{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1;pointer-events:none}
@@ -466,3 +465,15 @@ html:not(.pload-on) .pload:not(.open){display:none}
 .pload-k b.gone{opacity:0;translate:0 -6px}
 .pload.open .pload-cap{opacity:0}
 .pload.out{opacity:0}
+
+/* taps: no browser highlight box, the card answers with its own press */
+a,button{-webkit-tap-highlight-color:transparent}
+
+/* photography: swipe on touch, arrows everywhere */
+.bx.photo .ph-st{touch-action:pan-y}
+.ph-nav{position:absolute;right:20px;bottom:16px;z-index:2;display:flex;gap:8px}
+.ph-nav button{width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;color:#fff;background:rgba(10,12,16,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer;transition:background-color .2s ease,scale .16s var(--out)}
+.ph-nav button:active{scale:.94}
+.ph-nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(hover:hover){.ph-nav button:hover{background:rgba(10,12,16,.55)}}
+@media(max-width:860px){.bx.photo{height:auto;aspect-ratio:4/5}.ph-d{left:20px;transform:none;bottom:24px}.ph-nav{bottom:16px}}

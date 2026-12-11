@@ -84,9 +84,10 @@ export default function Home() {
         </ol>
       </div>
       <div className="bx photo" aria-roledescription="carousel" aria-label="Photography">
-        <div className="ph-st"><img src="/media/hills.jpg" style={{objectPosition:'50% 31%'} as CSSProperties} alt="" loading="lazy" decoding="async" className="on" /><img src="/media/photos/p1.jpg" alt="" loading="lazy" decoding="async" /><img src="/media/photos/p2.jpg" alt="" loading="lazy" decoding="async" /><img src="/media/photos/p3.jpg" style={{objectPosition:'50% 78%'} as CSSProperties} alt="" loading="lazy" decoding="async" /><img src="/media/photos/p4.jpg" alt="" loading="lazy" decoding="async" /><img src="/media/photos/p5.jpg" style={{objectPosition:'50% 60%'} as CSSProperties} alt="" loading="lazy" decoding="async" /><img src="/media/photos/p6.jpg" alt="" loading="lazy" decoding="async" /></div>
+        <div className="ph-st"><img src="/media/hills.jpg" style={{objectPosition:'50% 62%'} as CSSProperties} alt="A river running down a green valley in the hills" loading="lazy" decoding="async" className="on" /><img src="/media/photos/p1.jpg" style={{objectPosition:'50% 62%'} as CSSProperties} alt="Snow peaks above a forested ridge" loading="lazy" decoding="async" /><img src="/media/photos/p2.jpg" style={{objectPosition:'50% 55%'} as CSSProperties} alt="Orchard trees in evening light below the mountains" loading="lazy" decoding="async" /><img src="/media/photos/p3.jpg" style={{objectPosition:'50% 70%'} as CSSProperties} alt="A hill village with a temple tower under snow mountains" loading="lazy" decoding="async" /><img src="/media/photos/p5.jpg" style={{objectPosition:'50% 40%'} as CSSProperties} alt="Prayer flags over a mountain valley" loading="lazy" decoding="async" /><img src="/media/photos/p6.jpg" style={{objectPosition:'50% 85%'} as CSSProperties} alt="Evening clouds over the hills" loading="lazy" decoding="async" /></div>
         <div className="ph-t"><h3>Photography</h3><p>Mostly the hills back home.</p></div>
-        <div className="ph-d" role="tablist"><button type="button" aria-label="Photo 1 of 7" aria-current="true"></button><button type="button" aria-label="Photo 2 of 7"></button><button type="button" aria-label="Photo 3 of 7"></button><button type="button" aria-label="Photo 4 of 7"></button><button type="button" aria-label="Photo 5 of 7"></button><button type="button" aria-label="Photo 6 of 7"></button><button type="button" aria-label="Photo 7 of 7"></button></div>
+        <div className="ph-d" role="tablist"><button type="button" aria-label="Photo 1 of 6" aria-current="true"></button><button type="button" aria-label="Photo 2 of 6"></button><button type="button" aria-label="Photo 3 of 6"></button><button type="button" aria-label="Photo 4 of 6"></button><button type="button" aria-label="Photo 5 of 6"></button><button type="button" aria-label="Photo 6 of 6"></button></div>
+        <div className="ph-nav"><button type="button" className="ph-prev" aria-label="Previous photo"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button><button type="button" className="ph-next" aria-label="Next photo"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8 4.5l5.5 5.5L8 15.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div>
       </div>
     </div>
   </section>
@@ -103,6 +104,8 @@ export default function Home() {
 </main>
       <FilmDialog />
       <InspectOverlay />
+      {/* Chrome and Edge render a case study in the background as you hover its card, so it opens instantly */}
+      <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prerender: [{ where: { href_matches: '/work/*' }, eagerness: 'moderate' }] }) }} />
       <HomeEffects />
     </>
   );

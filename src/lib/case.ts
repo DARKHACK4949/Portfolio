@@ -24,7 +24,7 @@ mb.addEventListener('click',()=>{if(root.classList.contains('menu-open')){closeM
 sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));addEventListener('keydown',ev=>{if(ev.key==='Escape')closeMenu()});
 /* theme */
 const tc=()=>{const m=document.getElementById('tc');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#F3F4F2'};tc();const setTheme=t=>{root.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(_){}tc()};
-document.getElementById('theme').addEventListener('click',ev=>{const next=root.getAttribute('data-theme')==='dark'?'light':'dark';if(!document.startViewTransition||reduce){setTheme(next);return}const b=ev.currentTarget.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));const cv=document.querySelector('.cs-cover');cv.style.viewTransitionName='none';const vt=document.startViewTransition(()=>setTheme(next));vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.77,0,.175,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});vt.finished.finally(()=>cv.style.viewTransitionName='')});
+document.getElementById('theme').addEventListener('click',ev=>{const next=root.getAttribute('data-theme')==='dark'?'light':'dark';if(!document.startViewTransition||reduce){setTheme(next);return}const b=ev.currentTarget.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));const vt=document.startViewTransition(()=>setTheme(next));vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:650,easing:'cubic-bezier(.77,0,.175,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})});
 
 }
 {
@@ -32,6 +32,8 @@ const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: 
 
 if(!reduce){
  root.classList.add('mo-on');
+ /* when Chrome prerenders this page in the background, hold the intro until it is actually shown */
+ const whenShown=f=>document.prerendering?document.addEventListener('prerenderingchange',f,{once:true}):f();
  const main=document.querySelector('main'),cover=main.querySelector('.cs-cover');
  /* title: each word rises out of its own mask, the text stays one readable string */
  const h1=main.querySelector('h1');
@@ -46,7 +48,7 @@ if(!reduce){
   sec.querySelectorAll('.cs-media figure').forEach((f,i)=>{f.classList.add('mo');f.style.setProperty('--dl',(i%2?.08:0)+'s');io.observe(f)});
  });
  const nx=main.querySelector('.cs-next');if(nx){nx.classList.add('mo');io.observe(nx)}
- requestAnimationFrame(()=>requestAnimationFrame(()=>{h1.classList.add('lit');intro.forEach(el=>el.classList.add('in'));if(cover){cover.classList.add('lit');setTimeout(()=>cover.classList.add('settled'),1700)}}));
+ whenShown(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{h1.classList.add('lit');intro.forEach(el=>el.classList.add('in'));if(cover){cover.classList.add('lit');setTimeout(()=>cover.classList.add('settled'),1700)}})));
  /* cover: the device drifts a touch slower than the page */
  let ticking=false;const drift=()=>{ticking=false;if(!cover)return;const r=cover.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));cover.style.setProperty('--py',(p*-28).toFixed(1)+'px')};
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(drift)}},{passive:true});drift();
