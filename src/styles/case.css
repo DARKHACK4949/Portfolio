@@ -301,3 +301,20 @@ html.inspect .ins-pill{transform:translate(-50%,0);opacity:1;visibility:visible;
 
 /* taps: no browser highlight box, the card answers with its own press */
 a,button{-webkit-tap-highlight-color:transparent}
+
+/* cover: the real screens, flat, the web screen running off the right and bottom edges, a phone screen in front */
+.cs-cover.ui{aspect-ratio:16/10;border-radius:24px;background:var(--card,#EAEBE8);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}
+.cs-cover.ui .cv{position:absolute;display:block;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(16,20,28,.07),0 2px 4px rgba(16,20,28,.04),0 40px 80px -36px rgba(16,20,28,.36)}
+[data-theme=dark] .cs-cover.ui .cv{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 80px -30px rgba(0,0,0,.7)}
+.cs-cover.ui .cv img{position:static;inset:auto;display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.cs-cover.ui .cv-web{left:9%;top:11%;width:100%;aspect-ratio:16/10;border-radius:14px 0 0 0}
+.cs-cover.ui.has-ph .cv-web{left:20%}
+.cs-cover.ui .cv-ph{left:6%;top:26%;width:20%;aspect-ratio:720/1560;border-radius:13%/6%;background:#0B0D10;z-index:1}
+.cs-cover.ui .cv-web.duo{display:grid}.cs-cover.ui .cv-web.duo img{grid-area:1/1}
+.cs-cover.ui .cv-web .th-d{display:none}[data-theme=dark] .cs-cover.ui .cv-web .th-d{display:block}[data-theme=dark] .cs-cover.ui .cv-web .th-l{display:none}
+.mo-on .cs-cover.ui>.cv{opacity:0;translate:0 calc(36px + var(--py));transition:opacity 1s var(--out) .35s,translate 1.3s var(--out) .35s}
+.mo-on .cs-cover.ui.lit>.cv{opacity:1;translate:0 var(--py)}
+.mo-on .cs-cover.ui.lit>.cv-ph{transition-delay:.5s}
+.mo-on .cs-cover.ui.lit.settled>.cv{transition:opacity .45s var(--out)}
+@media(prefers-reduced-motion:reduce){.mo-on .cs-cover.ui>.cv{opacity:1;translate:none}}
+@media(max-width:700px){.cs-cover.ui{aspect-ratio:4/5;border-radius:20px}.cs-cover.ui .cv-web,.cs-cover.ui.has-ph .cv-web{left:10%;top:8%;width:150%}.cs-cover.ui .cv-ph{left:8%;top:34%;width:42%}}

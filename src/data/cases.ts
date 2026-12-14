@@ -22,9 +22,9 @@ export type CaseStudy = {
   facts: [string, string][];
   s: Section[];
   cover?: string;
-  mac?: string;         // MacBook render for the cover
-  macd?: string;        // dark-theme MacBook render
-  ph?: string;          // phone render next to the Mac
+  screen?: string;      // the product's web screen, shown flat as the cover
+  screenDark?: string;  // the same screen in the dark theme
+  phoneScreen?: string; // a phone screen overlapping the web screen
   vid?: string;         // explainer video as the cover
   poster?: string;
   vidLabel?: string;
@@ -33,7 +33,7 @@ export type CaseStudy = {
 };
 
 export const CASES: Record<string, CaseStudy> = {
-'sline-sales':{mac:'/media/mac-sales.webp',ph:'/media/phone-sales.webp',n:'Sline Sales',k:'Elevator sales and delivery',y:'2026',tint:'#DFE5EE',cover:'/media/cover-sales.webp',
+'sline-sales':{screen:'/media/case/sline_sales_web_01.webp',phoneScreen:'/media/case/sline_sales_mobile_01.webp',n:'Sline Sales',k:'Elevator sales and delivery',y:'2026',tint:'#DFE5EE',cover:'/media/cover-sales.webp',
  one:'An elevator business runs from a first phone call to a lift running in someone\'s building, months later. Sline Sales holds that whole stretch in one place: leads, quotes, payment milestones, shipments from factory to site and the team doing the work.',
  facts:[['Role','Product and design system designer, 0 to 1'],['Platforms','Web and mobile'],['Year','2026'],['Status','In use at Sline Elevator']],
  film:'/media/sales-film.mp4',
@@ -51,7 +51,7 @@ export const CASES: Record<string, CaseStudy> = {
    media:[{t:'phones',img:'/media/case/trio-1.webp',src:['/media/case/sline_sales_mobile_01.webp','/media/case/sline_sales_mobile_05.webp','/media/case/sline_sales_mobile_04.webp'],cap:'Sales home, shipment tracking and payment milestones'}]},
   {h:'Where it stands',lead:'Sline Sales is in use inside Sline Elevator and working well. The company has shown Sline at industry exhibitions and summits, including in Chicago and China, and the response was good. I also made its launch film.',note:'internal tools are still real products'}
  ]},
-'sline-services':{mac:'/media/mac-services.webp',ph:'/media/phone-services.webp',n:'Sline Services',k:'Elevator service platform',y:'2025 to 2026',tint:'#E6E3F1',cover:'/media/cover-services.webp',
+'sline-services':{screen:'/media/case/sline_service_web_01.webp',phoneScreen:'/media/case/sline_client_app_01.webp',n:'Sline Services',k:'Elevator service platform',y:'2025 to 2026',tint:'#E6E3F1',cover:'/media/cover-services.webp',
  one:'A service platform for an elevator company in the UAE: a client app for memberships, bookings and SOS requests, a technician app for field work, a master admin for the whole backend and a live operations dashboard. One coherent design language across every role in the business. Formerly called Massaed.',
  facts:[['Role','Product designer, end to end'],['Platforms','Android, iOS and web'],['Industry','Elevators, UAE'],['Status','Live']],
  link:['https://slinetech.com','Visit slinetech.com'],
@@ -90,7 +90,7 @@ export const CASES: Record<string, CaseStudy> = {
    items:[['Agree on the numbers first','Pick two measures before design starts, such as time to assign and first-visit fix rate, so the next version can be judged against something.'],['Put it in technicians\' hands sooner','The field app is used one-handed and in a hurry. Earlier testing on site would have shaped it more than any review at a desk.'],['Design the bad-signal states early','Field work loses connection. Offline and empty states deserve the same care as the happy path.']],
    note:'next time: numbers before pixels'}
  ]},
-'tathasthu':{mac:'/media/mac-tathasthu.webp',n:'Tathasthu',k:'Generative AI',y:'2025',tint:'#ECE7E1',cover:'/media/cover-tathasthu.webp',
+'tathasthu':{screen:'/media/case/tathasthu_home.webp',n:'Tathasthu',k:'Generative AI',y:'2025',tint:'#ECE7E1',cover:'/media/cover-tathasthu.webp',
  one:'An AI design generator for interiors and exteriors: describe a space, say "tathasthu", and get photoreal visuals in seconds. I designed the product end to end, from the prompt box and reference-image upload to generation states, variations, folders and a community gallery where designs are published and shared, across 20 space types from kitchens to entrance gates.',
  facts:[['Role','Product designer, end to end'],['Scope','Web app: generation, library, community'],['Year','2025'],['Status','Live']],
  link:['https://tathasthu.ai','Visit tathasthu.ai'],
@@ -105,7 +105,7 @@ export const CASES: Record<string, CaseStudy> = {
    note:'show the output first, the input second',
    media:[{t:'web',src:'/media/case/tathasthu_gallery.webp',cap:'Trending designs, filtered by space type'}]}
  ]},
-'arcgrow':{mac:'/media/mac-arcgrow.webp',ph:'/media/phone-arcgrow.webp',n:'ArcGrow',k:'Architecture operations',y:'2026',tint:'#E7E6E3',cover:'/media/cover-arcgrow.webp',
+'arcgrow':{screen:'/media/case/arcgrow_web_01.webp',phoneScreen:'/media/case/arcgrow_mobile_02.webp',n:'ArcGrow',k:'Architecture operations',y:'2026',tint:'#E7E6E3',cover:'/media/cover-arcgrow.webp',
  one:'An operations platform for architecture and design firms, from the team behind Sline. It brings projects, drawings, teams, consultants, approvals and execution workflows into one system. The product is in development and not yet live, so this page shows its structure and intent, not results.',
  facts:[['Role','Product designer'],['Platforms','Web and mobile'],['Year','2026'],['Status','In development']],
  s:[
@@ -121,7 +121,7 @@ export const CASES: Record<string, CaseStudy> = {
    media:[{t:'web',src:'/media/case/arcgrow_web_03.webp',cap:'Arc Board'},{t:'web',src:'/media/case/arcgrow_web_04.webp',cap:'Arc Docs'},{t:'web',src:'/media/case/arcgrow_web_07.webp',cap:'Arc Portfolio'}]},
   {h:'Where it stands',lead:'ArcGrow is under development. There is no live product to link to and there are no results to report yet.',note:'more to show once it ships'}
  ]},
-'slinetech':{mac:'/media/mac-slinetech.webp',n:'Sline Tech',k:'Website',y:'2026',tint:'#E3E4F0',cover:'/media/cover-slinetech.webp',
+'slinetech':{screen:'/media/case/slinetech_web_01_n.webp',n:'Sline Tech',k:'Website',y:'2026',tint:'#E3E4F0',cover:'/media/cover-slinetech.webp',
  one:'The website for Sline Technologies, the company behind the Sline aftersales platform. It had to explain a product with a lot of moving parts, service requests, field teams, contracts, inventory and customers, without turning into a feature dump.',
  facts:[['Role','Website design'],['Client','Sline Technologies'],['Year','2026'],['Status','Live']],
  link:['https://slinetech.com','Visit slinetech.com'],
@@ -133,7 +133,7 @@ export const CASES: Record<string, CaseStudy> = {
    media:[{t:'web',src:'/media/case/slinetech_web_03.webp',cap:'Problems, each paired with the screen that fixes it'},{t:'web',src:'/media/case/slinetech_web_02.webp',cap:'What Sline is, in two sentences'}]},
   {h:'What shipped',lead:'The site is live at slinetech.com, with the platform story, modules, industries, an FAQ and a demo request.'}
  ]},
-'psquare-web':{mac:'/media/mac-psqweb.webp',macd:'/media/mac-psqweb-d.webp',n:'Psquare Company website',k:'Website, design and build',y:'2026',tint:'#E8E2EE',
+'psquare-web':{screen:'/media/case/psqweb-light-hero.webp',screenDark:'/media/case/psqweb-dark-hero.webp',n:'Psquare Company website',k:'Website, design and build',y:'2026',tint:'#E8E2EE',
  one:'The new website for Psquare Company, the studio I work at. I was asked to redesign the old site and ended up starting from scratch: structure, copy direction, visual design, both themes, every motion film and the build itself. I did it end to end in about a month and a half. The client side gave feedback.',
  facts:[['Role','Sole designer and builder'],['Tools','Figma and Claude Code'],['Time','About 1.5 months'],['Status','Launching soon']],
  link:['https://psquareweb.vercel.app/','Preview the site'],
