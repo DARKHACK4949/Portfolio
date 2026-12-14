@@ -34,7 +34,7 @@ a{color:inherit}
 
 /* bar */
 .bar{position:fixed;inset:0 0 auto;z-index:40;transition:transform .5s var(--out),background-color .3s ease,box-shadow .3s ease}
-.bar.solid{background:var(--nav);backdrop-filter:saturate(120%) blur(24px);-webkit-backdrop-filter:saturate(120%) blur(24px);box-shadow:0 1px 0 var(--rule)}
+.bar.solid{background:var(--nav);-webkit-backdrop-filter:saturate(120%) blur(24px);backdrop-filter:saturate(120%) blur(24px);box-shadow:0 1px 0 var(--rule)}
 .bar.away{transform:translateY(-100%)}
 .bar .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
 .name{text-decoration:none;font:500 16px/1 var(--f);letter-spacing:-.005em}
