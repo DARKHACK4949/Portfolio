@@ -54,7 +54,7 @@ export function Tile({ slug, size, tint, glyph, meta, title, line, children }: T
   );
 }
 
-/* A product card with its device: tablet, MacBook or phone. Hover recordings load only when asked for. */
+/* A product card with its devices: real screens in MacBook and iPhone frames. Hover recordings load only when asked for. */
 export function WorkCard({ w, size }: { w: Work; size?: 'wide' | 'tall' }) {
   const d = w.device;
   let shot: ReactNode;
@@ -72,23 +72,24 @@ export function WorkCard({ w, size }: { w: Work; size?: 'wide' | 'tall' }) {
         {d.dark && <img className="th-d" src={d.dark} alt="" loading="lazy" decoding="async" />}
       </div>
     );
-  } else if (d.kind === 'ui') {
-    const vid = (on: 'web' | 'phone') =>
-      d.video && d.videoOn === on ? <video className="dv" muted loop playsInline preload="none" data-src={d.video} aria-hidden="true" /> : null;
+  } else if (d.kind === 'dev') {
     const n = d.phones?.length || 0;
     shot = (
-      <div className={`shot ui${d.web ? ' has-web' : ''}${n ? ` ph${n}` : ''}`}>
-        {d.web && (
-          <span className={`ui-f ui-web${d.webDark ? ' duo' : ''}`}>
-            <img className={d.webDark ? 'th-l' : undefined} src={d.web} alt="" loading="lazy" decoding="async" />
-            {d.webDark && <img className="th-d" src={d.webDark} alt="" loading="lazy" decoding="async" />}
-            {vid('web')}
+      <div className={`shot dev${d.mac ? ' has-mac' : ''}${n ? ` ph${n}` : ''}`}>
+        {d.mac && (
+          <span className={`dm${d.macDark ? ' duo' : ''}`}>
+            <img className={d.macDark ? 'th-l' : undefined} src={d.mac} alt="" loading="lazy" decoding="async" />
+            {d.macDark && <img className="th-d" src={d.macDark} alt="" loading="lazy" decoding="async" />}
           </span>
         )}
         {d.phones?.map((p, k) => (
-          <span key={p} className={`ui-f ui-ph ui-ph${k + 1}`}>
+          <span key={p} className={`dp dp${k + 1}`}>
             <img src={p} alt="" loading="lazy" decoding="async" />
-            {k === n - 1 && vid('phone')}
+            {k === n - 1 && d.video && (
+              <span className="scr">
+                <video className="dv" muted loop playsInline preload="none" data-src={d.video} aria-hidden="true" />
+              </span>
+            )}
           </span>
         ))}
       </div>

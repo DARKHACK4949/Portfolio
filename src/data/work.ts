@@ -14,20 +14,20 @@ export type Work = {
     | { kind: 'mac'; still: string; dark?: string }
     | { kind: 'phone'; still: string; video?: string }
     /* real screens, no hardware: a web screen bleeding off the card, optional phone screens beside it */
-    | { kind: 'ui'; web?: string; webDark?: string; phones?: string[]; video?: string; videoOn?: 'web' | 'phone' };
+    | { kind: 'dev'; mac?: string; macDark?: string; phones?: string[]; video?: string };
 };
 
 export const WORK: Work[] = [
   { slug: 'sline-sales', name: 'Sline Sales', line: 'Elevator sales from first call to installed.', status: 'In use', tint: 'sales', glyph: 'tri',
-    device: { kind: 'ui', web: '/media/case/sline_sales_web_01.webp', phones: ['/media/case/sline_sales_mobile_01.webp'], video: '/media/vid-sales-tab.mp4', videoOn: 'web' } },
+    device: { kind: 'dev', mac: '/media/dev/sline-sales-mac.webp', phones: ['/media/dev/sline-sales-iphone.webp'] } },
   { slug: 'sline-services', name: 'Sline Services', line: 'Four apps, one design language, for an elevator company in the UAE.', status: 'Live', tint: 'services', glyph: 'plus',
-    device: { kind: 'ui', phones: ['/media/case/sline_technician_app_01.webp', '/media/case/sline_client_app_01.webp'], video: '/media/vid-services-ph.mp4', videoOn: 'phone' } },
+    device: { kind: 'dev', phones: ['/media/dev/sline-services-iphone-tech.webp', '/media/dev/sline-services-iphone-client.webp'], video: '/media/vid-services-ph.mp4' } },
   { slug: 'tathasthu', name: 'Tathasthu', line: 'An AI that lets you refine a room instead of rerolling it.', status: 'Live', tint: 'tathasthu', glyph: 'spark',
-    device: { kind: 'ui', web: '/media/case/tathasthu_home.webp' } },
+    device: { kind: 'dev', mac: '/media/dev/tathasthu-mac.webp' } },
   { slug: 'arcgrow', name: 'ArcGrow', line: 'Taking architecture projects out of WhatsApp groups.', status: 'In development', tint: 'arcgrow', glyph: 'sq',
-    device: { kind: 'ui', phones: ['/media/case/arcgrow_mobile_08.webp', '/media/case/arcgrow_mobile_02.webp'] } },
+    device: { kind: 'dev', phones: ['/media/dev/arcgrow-iphone-notes.webp', '/media/dev/arcgrow-iphone-tasks.webp'] } },
   { slug: 'slinetech', name: 'Sline Tech', line: 'The website for the company behind Sline.', status: 'Live website', tint: 'slinetech', glyph: 'dot',
-    device: { kind: 'ui', web: '/media/case/slinetech_web_01_n.webp' } },
+    device: { kind: 'dev', mac: '/media/dev/slinetech-mac.webp' } },
   { slug: 'psquare-web', name: 'Psquare Company website', line: 'Rebuilt from scratch, in light and dark. Design, motion and build, end to end.', status: 'Launching soon', tint: 'psqweb', glyph: 'half',
-    device: { kind: 'ui', web: '/media/case/psqweb-light-hero.webp', webDark: '/media/case/psqweb-dark-hero.webp' } },
+    device: { kind: 'dev', mac: '/media/dev/psquare-web-mac-light.webp', macDark: '/media/dev/psquare-web-mac-dark.webp' } },
 ];

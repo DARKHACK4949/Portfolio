@@ -39,3 +39,7 @@ Old links like `/case.html?p=sline-sales` redirect to `/work/sline-sales`.
 ## Deploy
 
 Import the repo on Vercel. It detects Next.js and needs no settings. Point `sanyam.space` at it in the Vercel domain settings.
+
+## Device frames
+
+Cards, case study covers and share images show the real screens inside a MacBook Pro 14 and an iPhone Pro Max frame (from Sanyam's Affinity mockups, flattened into `scripts/frames`). To swap a screen, change its line in `JOBS` in `scripts/devices.py` and run `python3 scripts/devices.py`. It writes transparent WebPs to `public/media/dev/`.

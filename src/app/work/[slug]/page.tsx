@@ -73,15 +73,15 @@ function Cover({ c }: { c: CaseStudy }) {
         </button>
       </figure>
     );
-  if (c.screen)
+  if (c.mac)
     return (
-      <figure className={`cs-cover ui${c.phoneScreen ? ' has-ph' : ''}`}>
-        <span className={`cv cv-web${c.screenDark ? ' duo' : ''}`}>
-          <img className={c.screenDark ? 'th-l' : undefined} src={c.screen} alt="" decoding="async" fetchPriority="high" />
-          {c.screenDark && <img className="th-d" src={c.screenDark} alt="" decoding="async" fetchPriority="high" />}
+      <figure className={`cs-cover dev${c.phone ? ' has-ph' : ''}`}>
+        <span className={`cv cv-mac${c.macDark ? ' duo' : ''}`}>
+          <img className={c.macDark ? 'th-l' : undefined} src={c.mac} alt="" decoding="async" fetchPriority="high" />
+          {c.macDark && <img className="th-d" src={c.macDark} alt="" decoding="async" fetchPriority="high" />}
         </span>
-        {c.phoneScreen && (
-          <span className="cv cv-ph"><img src={c.phoneScreen} alt="" decoding="async" fetchPriority="high" /></span>
+        {c.phone && (
+          <span className="cv cv-ph"><img src={c.phone} alt="" decoding="async" fetchPriority="high" /></span>
         )}
       </figure>
     );

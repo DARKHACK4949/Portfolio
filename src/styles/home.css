@@ -485,53 +485,45 @@ a,button{-webkit-tap-highlight-color:transparent}
 @keyframes ph-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.ph-d button[aria-current=true]::after{animation:none;transform:none}}
 
-/* ===== Screens, not hardware. Every card shows the real interface: a web screen bleeding off the card edge,
-   phone screens as plain rounded screens. One radius family, one shadow, one angle (flat). ===== */
-.tile.card .shot.ui{position:absolute;inset:0;z-index:1;margin:0;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;overflow:visible;transform:none;pointer-events:none;flex:none}
-.tile.card .shot.ui .ui-f{position:absolute;display:block;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(16,20,28,.07),0 2px 4px rgba(16,20,28,.04),0 32px 64px -28px rgba(16,20,28,.32);transition:translate .7s var(--out)}
-[data-theme=dark] .tile.card .shot.ui .ui-f{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 32px 64px -24px rgba(0,0,0,.7)}
-.tile.card .shot.ui img{position:static;display:block;width:100%;height:auto;min-height:0;filter:none;object-fit:initial}
-.tile.card .shot.ui .ui-web{border-radius:12px 0 0 0;aspect-ratio:16/10}
-.tile.card .shot.ui .ui-web img{height:100%;object-fit:cover;object-position:0 0}
-.tile.card .shot.ui .ui-ph{aspect-ratio:720/1560;border-radius:13%/6%;background:#0B0D10}
-.tile.card .shot.ui .ui-f .dv{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:0;background:transparent}
-.tile.card .shot.ui .ui-web.duo{display:grid}.tile.card .shot.ui .ui-web.duo img{grid-area:1/1;transition:opacity .45s var(--out)}
-.tile.card .shot.ui .ui-web.duo .th-d{opacity:0}[data-theme=dark] .tile.card .shot.ui .ui-web.duo .th-d{opacity:1}[data-theme=dark] .tile.card .shot.ui .ui-web.duo .th-l{opacity:0}
-/* web only (Tathasthu, Sline Tech): the screen starts under the text and runs off the right and bottom */
-.tile.card .shot.ui.has-web:not(.ph1):not(.ph2) .ui-web{left:12%;top:184px;width:100%}
-/* phones only (Sline Services, ArcGrow): two screens, the front one a little higher */
-.tile.card .shot.ui.ph2:not(.has-web) .ui-ph1{left:12%;top:212px;width:38%}
-.tile.card .shot.ui.ph2:not(.has-web) .ui-ph2{left:46%;top:172px;width:41%}
-.tile.card.tall .shot.ui.ph2:not(.has-web) .ui-ph1{top:228px}.tile.card.tall .shot.ui.ph2:not(.has-web) .ui-ph2{top:188px}
-/* wide with web and phone (Sline Sales) */
-.tile.card.wide .shot.ui.has-web .ui-web{left:44%;top:56px;width:62%}
-.tile.card.wide .shot.ui.has-web.ph1 .ui-ph1{left:37%;top:170px;width:14.5%}
-/* hover: screens lift a touch, the front screen a little more */
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .tile.card:hover .shot.ui .ui-f{translate:0 -6px}
- .tile.card:hover .shot.ui .ui-ph:last-child{translate:0 -10px}
-}
-@media(max-width:860px){
- .tile.card .shot.ui{position:relative;inset:auto;flex:none;height:300px;margin-top:24px;overflow:hidden}
- .tile.card.wide .shot.ui{height:300px;width:auto;margin:24px 0 0}
- .tile.card .shot.ui.has-web:not(.ph1):not(.ph2) .ui-web,.tile.card.wide .shot.ui.has-web .ui-web{left:8%;top:12px;width:100%}
- .tile.card.wide .shot.ui.has-web.ph1 .ui-ph1{left:4%;top:60px;width:26%}
- .tile.card.wide .shot.ui.has-web.ph1 .ui-web{left:18%}
- .tile.card .shot.ui.ph2:not(.has-web) .ui-ph1,.tile.card.tall .shot.ui.ph2:not(.has-web) .ui-ph1{left:10%;top:44px;width:38%}
- .tile.card .shot.ui.ph2:not(.has-web) .ui-ph2,.tile.card.tall .shot.ui.ph2:not(.has-web) .ui-ph2{left:48%;top:12px;width:40%}
-}
-.tile.card.wide .shot.ui.has-web:not(.ph1):not(.ph2) .ui-web{left:40%;top:56px;width:66%}
 /* the arrow lives top right on every card, so the screens can use the whole lower area */
 .tile.card .go,.tile.card.wide .go{position:absolute;top:28px;right:28px;left:auto;bottom:auto;margin:0;z-index:3;align-self:auto}
 .tile.card .ct,.tile.card.wide .ct{padding-right:96px}
 
-.tile.card.wide .shot.ui.has-web .ui-web,.tile.card.wide .shot.ui.has-web:not(.ph1):not(.ph2) .ui-web{top:100px}
-.tile.card.wide .shot.ui.has-web.ph1 .ui-ph1{top:196px}
+
+/* Devices: real screens in MacBook Pro 14 and iPhone frames (renders from scripts/devices.py) */
+.tile.card .shot.dev{position:absolute;inset:0;z-index:1;margin:0;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;overflow:hidden;transform:none;pointer-events:none;flex:none}
+.tile.card .shot.dev .dm,.tile.card .shot.dev .dp{position:absolute;display:block;transition:translate .8s var(--out)}
+.tile.card .shot.dev img{position:static;display:block;width:100%;height:auto;min-height:0;object-fit:initial;filter:drop-shadow(0 2px 3px rgba(16,20,28,.10)) drop-shadow(0 26px 28px rgba(16,20,28,.16))}
+[data-theme=dark] .tile.card .shot.dev img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4)) drop-shadow(0 26px 30px rgba(0,0,0,.5))}
+.tile.card .shot.dev .dm.duo{display:grid}.tile.card .shot.dev .dm.duo img{grid-area:1/1;transition:opacity .45s var(--out)}
+.tile.card .shot.dev .dm.duo .th-d{opacity:0}[data-theme=dark] .tile.card .shot.dev .dm.duo .th-d{opacity:1}[data-theme=dark] .tile.card .shot.dev .dm.duo .th-l{opacity:0}
+.tile.card .shot.dev .dp{z-index:2}
+/* video sits exactly on the iPhone screen; the island stays on top */
+.tile.card .shot.dev .scr{position:absolute;left:3.758%;top:1.539%;width:92.484%;height:96.922%;border-radius:16.43%/7.57%;overflow:hidden}
+.tile.card .shot.dev .scr .dv{left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:0;background:transparent}
+.tile.card .shot.dev .scr::after{content:"";position:absolute;left:35.5%;top:1.38%;width:29%;height:3.92%;border-radius:99px;background:#000;z-index:1}
+/* MacBook only, regular and tall cards: whole laptop, centred under the text */
+.tile.card .shot.dev.has-mac:not(.ph1) .dm{left:7%;width:86%;bottom:36px}
+.tile.card.tall .shot.dev.has-mac:not(.ph1) .dm{left:5%;width:90%;bottom:48px}
+/* wide cards: laptop on the right half */
+.tile.card.wide .shot.dev.has-mac .dm{left:37%;width:60%;bottom:40px}
+.tile.card.wide .shot.dev.has-mac.ph1 .dm{left:39%;width:58%}
+.tile.card.wide .shot.dev.has-mac.ph1 .dp1{left:33%;width:12.5%;bottom:34px}
+/* two phones */
+.tile.card .shot.dev.ph2:not(.has-mac) .dp1{left:19%;width:29%;bottom:-6px}
+.tile.card .shot.dev.ph2:not(.has-mac) .dp2{left:51%;width:29%;bottom:22px}
+.tile.card.tall .shot.dev.ph2:not(.has-mac) .dp1{left:16%;width:32%}
+.tile.card.tall .shot.dev.ph2:not(.has-mac) .dp2{left:51%;width:32%}
+@media(hover:hover) and (pointer:fine){
+ .tile.card:hover .shot.dev .dm,.tile.card:hover .shot.dev .dp{translate:0 -6px}
+ .tile.card:hover .shot.dev .dp:last-child{translate:0 -10px}
+}
 @media(max-width:860px){
- .tile.card .shot.ui.has-web:not(.ph1):not(.ph2) .ui-web,
- .tile.card.wide .shot.ui.has-web .ui-web,
- .tile.card.wide .shot.ui.has-web:not(.ph1):not(.ph2) .ui-web{left:8%;top:16px;width:120%}
- .tile.card.wide .shot.ui.has-web.ph1 .ui-web{left:22%;top:16px;width:120%}
- .tile.card.wide .shot.ui.has-web.ph1 .ui-ph1{left:6%;top:56px;width:30%}
- .tile.card .shot.ui{height:min(300px,72vw)}
+ .tile.card .shot.dev{position:relative;inset:auto;height:min(300px,76vw);margin-top:20px}
+ .tile.card.wide .shot.dev{height:min(300px,76vw);width:auto;margin:20px 0 0}
+ .tile.card .shot.dev.has-mac:not(.ph1) .dm,.tile.card.tall .shot.dev.has-mac:not(.ph1) .dm,.tile.card.wide .shot.dev.has-mac .dm{left:2%;width:96%;bottom:12px}
+ .tile.card.wide .shot.dev.has-mac.ph1 .dm{left:14%;width:88%;bottom:14px}
+ .tile.card.wide .shot.dev.has-mac.ph1 .dp1{left:0;width:24%;bottom:6px}
+ .tile.card .shot.dev.ph2:not(.has-mac) .dp1,.tile.card.tall .shot.dev.ph2:not(.has-mac) .dp1{left:12%;width:37%;bottom:-40px}
+ .tile.card .shot.dev.ph2:not(.has-mac) .dp2,.tile.card.tall .shot.dev.ph2:not(.has-mac) .dp2{left:51%;width:37%;bottom:-14px}
 }
