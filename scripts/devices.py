@@ -51,10 +51,20 @@ def render(kind, shot, name, anchor='top'):
             s.paste(q, (0, y)); y += q.height
     else:
         s = Image.open(CASE / shot).convert('RGB')
-    sc = max(w / s.width, h / s.height)
-    s = s.resize((round(s.width * sc), round(s.height * sc)), Image.LANCZOS)
-    ox = (s.width - w) // 2 if anchor == 'center' else 0
-    s = s.crop((ox, 0, ox + w, h)).convert('RGBA')
+    # Always fit the full width so nothing on the right (nav, avatars) is cut.
+    # If the page is then a little short for the screen, extend it with its own
+    # bottom background colour, like the page carrying on below the fold.
+    # On the MacBook the page starts below the notch, the way macOS shows a
+    # full-screen app: a black strip the height of the notch, then the page.
+    top = round(h * .036) if kind == 'mac' else 0
+    sc = w / s.width
+    s = s.resize((w, round(s.height * sc)), Image.LANCZOS)
+    bg = s.getpixel((4, s.height - 2))
+    pad = Image.new('RGB', (w, max(h, s.height + top)), bg)
+    if top:
+        pad.paste((0, 0, 0), (0, 0, w, top))
+    pad.paste(s, (0, top)); s = pad
+    s = s.crop((0, 0, w, h)).convert('RGBA')
     s.putalpha(rrmask(w, h, r, square_bottom=bool(F['aspect'])))
     frame.alpha_composite(s, (x0, y0))
     cx = (x0 + x1) // 2
