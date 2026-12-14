@@ -117,7 +117,7 @@ button.tile{appearance:none;border:0;padding:0;margin:0;background:none;font:inh
 .reel.cover.live .hv{opacity:1}
 @media(hover:hover){.tile:hover .reel.cover .hv{transform:scale(1.015)}}
 .reel .soon,.portrait .soon{position:absolute;inset:0;display:grid;place-items:center;color:rgba(21,24,27,.45);font:400 14px/1.45 var(--f);letter-spacing:.005em;background:radial-gradient(110% 90% at 40% 30%,#EEF0F2,#DDE0E4)}
-.film{border:0;padding:0;background:transparent;width:min(1200px,94vw);max-width:none;max-height:none;overflow:visible}
+.film{margin:auto;border:0;padding:0;background:transparent;width:min(1200px,94vw);max-width:none;max-height:none;overflow:visible}
 .film::backdrop{background:rgba(8,9,10,.82);backdrop-filter:blur(6px)}
 .film video{display:block;width:100%;border-radius:18px;background:#000}
 .film .x{all:unset;cursor:pointer;position:absolute;right:0;top:-48px;color:#E8EAEC;padding:8px 4px;font:500 14px/1.45 var(--f);letter-spacing:.005em}

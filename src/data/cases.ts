@@ -177,11 +177,10 @@ export const CASES: Record<string, CaseStudy> = {
    note:'no baseline, no percentage'},
   {h:'What I would change',items:[['Put the flows on one wall sooner','The shared pattern was obvious the moment the three journeys sat side by side. That should have been week one.'],['Specify focus first','The state nobody asks for belongs in the first spec, not the last.'],['Measure before you start','Without a baseline I can describe the change but not prove the gain.']]}
  ]},
-'era':{n:'ERA',k:'Branded house design system',y:'2026',tint:'#E0EBE8',cover:'/media/cover-era.webp',vid:'/media/era-explainer.mp4',poster:'/media/era-explainer.webp',vidLabel:'ERA explainer film, 90 seconds',
+'era':{n:'ERA',k:'Branded house design system',y:'2026',tint:'#E0EBE8',cover:'/media/cover-era.webp',vid:'/media/era-film.mp4',poster:'/media/era-explainer.webp',vidLabel:'ERA explainer film, 90 seconds',
  one:'A self-directed design system for a branded house: three brands, each with its own typeface, in light and dark, from one source. The same Button markup renders all three. Accent, typeface and corner radius come from tokens.',
  facts:[['Role','Design, tokens, components, docs'],['Timeline','September to October 2026'],['Scope','3 brands, 2 modes, 23 components'],['Contrast','138 of 138 pairs pass AA']],
  link:['https://era-case-study.vercel.app','Read the full ERA case study'],
- film:'/media/era-hover.mp4',
  s:[
   {h:'The problem',lead:'Four ways a shared library breaks.',
    items:[['The fork','Copying a component instead of tokenising the value that differs.'],['The flag','Brand conditionals inside components, so every new brand means editing every component.'],['The quiet accessibility hole','One accent passes contrast and the next does not, with no check.'],['The documentation lie','Docs show one brand and leave the others guessing.']],
