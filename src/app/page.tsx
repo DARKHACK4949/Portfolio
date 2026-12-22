@@ -20,6 +20,7 @@ export default function Home() {
       <Bar home />
       <Sheet home />
       <main id="top">
+  <div className="v-sheet">
   <section className="hero" aria-labelledby="hero-h">
     <h1 className="sr" id="hero-h">Built in layers. Sanyam Sharma, product designer at Psquare. Product design on the surface, design systems underneath.</h1>
     <canvas id="strata" aria-hidden="true"></canvas>
@@ -33,6 +34,7 @@ export default function Home() {
     <Carousel c={CHAPTERS[0]} label="Psquare" role="Product Designer, 2025 to now" />
     <Carousel c={CHAPTERS[1]} label="Design systems" role="At Psquare, and my own" />
   </section>
+  </div>
 
   <section className="v-play" id="playground" aria-labelledby="play-h">
     <PlayRing />
