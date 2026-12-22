@@ -3,9 +3,9 @@
    The slide you are on is full size; the ones ahead wait a little smaller;
    the ones you have passed fold back against the left edge like turned pages. */
 import { useEffect, useRef, useState } from 'react';
-import type { Chapter, Slide } from '@/data/chapters';
+import type { Chapter, Shape } from '@/data/chapters';
 
-function Placeholder({ s }: { s: Slide }) {
+export function Placeholder({ s }: { s: { shape: Shape; tone?: 'dark' } }) {
   const dark = s.tone === 'dark' ? ' dk' : '';
   if (s.shape === 'phone')
     return <span className={`ph-shot phone${dark}`}><i className="isl" /><i className="sk" /><i className="sk s2" /><i className="sk s3" /></span>;

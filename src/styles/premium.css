@@ -1,22 +1,11 @@
-/* ===== Work chapters, dock, photo pile, the footer sheet and its game =====
+/* ===== Work chapters, dock, Playground, the footer sheet and its game =====
    Same tokens, tints and type as the rest of the site; only the presentation is new. */
-:root{--c2:1040px;--edge:max(var(--pad),calc((100vw - var(--c2))/2));
+:root{--c2:var(--col);--edge:max(var(--pad),calc((100vw - var(--c2))/2));
   --sheet:var(--card);--soft:var(--paper);--stone:#8E918F;--wood:#9A6B45;--ground:#DCDDD8}
 :root[data-theme=dark]{--stone:#6E7371;--wood:#8A5E3B;--ground:#23272B}
 
 /* hide the old top menu; the dock is the navigation now */
 #menu,#sheet{display:none!important}
-
-/* ---------- intro ---------- */
-.w2{padding:clamp(96px,14vw,168px) 0 40px}
-.w2-in{width:min(var(--c2),100% - 2*var(--pad));margin:0 auto}
-.hi{font:500 clamp(22px,2.2vw,26px)/1.3 var(--f);letter-spacing:-.015em;color:var(--ink)}
-.hi-sub{margin-top:12px;max-width:30em;font:400 clamp(20px,2vw,24px)/1.42 var(--f);letter-spacing:-.012em;color:var(--ink-3);text-wrap:pretty}
-.hi-sub b{font-weight:400;color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px;font:400 15px/1 var(--f);color:var(--ink-3)}
-.chips a{color:var(--ink);text-decoration:none;background:var(--paper-2);padding:7px 10px;border-radius:8px;margin-right:10px;transition:background .2s}
-.chips a:hover{background:var(--rule)}
-.lw{margin-top:clamp(96px,11vw,136px);padding-bottom:18px;border-bottom:1px solid var(--rule);font:500 19px/1.3 var(--f);letter-spacing:-.01em;color:var(--ink);max-width:560px}
 
 /* ---------- chapters ---------- */
 .chap{margin-top:40px}
@@ -33,8 +22,8 @@
 .track{display:flex;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--edge);
   padding:12px var(--pad) 20px var(--edge);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .track::-webkit-scrollbar{display:none}
-.track-end{flex:0 0 max(1px,calc(100vw - var(--edge) - min(620px,86vw) - 24px))}
-.sl{position:relative;flex:0 0 min(620px,86vw);aspect-ratio:16/10;border-radius:28px;overflow:hidden;scroll-snap-align:start;isolation:isolate;
+.track-end{flex:0 0 max(1px,calc(100vw - var(--edge) - min(680px,86vw) - 24px))}
+.sl{position:relative;flex:0 0 min(680px,86vw);aspect-ratio:16/10;border-radius:28px;overflow:hidden;scroll-snap-align:start;isolation:isolate;
   display:block;text-decoration:none;color:var(--ink);background:var(--card);transform-origin:right center;will-change:transform;transition:box-shadow .4s var(--out)}
 /* the same tint wash the project cards use: the project's colour at the top, settling into the card */
 .sl-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--h) 0%,color-mix(in srgb,var(--h) 45%,var(--card)) 100%)}
@@ -84,24 +73,43 @@
 /* ---------- the AI note, now quieter ---------- */
 .ai2{margin-top:clamp(112px,12vw,160px);max-width:640px}
 
-/* ---------- off screen: the photo pile ---------- */
-.photos2{position:relative;padding:clamp(120px,14vw,180px) 0 clamp(80px,10vw,140px);overflow:clip}
-.pile2{--g:0;position:relative;width:min(1200px,100% - 2*var(--pad));margin:0 auto;text-align:center}
-.pile-h{position:relative;z-index:3;font:500 clamp(56px,9vw,120px)/1 var(--f);letter-spacing:-.045em;color:var(--ink);
-  filter:blur(calc((1 - var(--g)) * 18px));opacity:calc(.15 + var(--g) * .85)}
-.pile-sub{position:relative;z-index:3;margin-top:12px;color:var(--ink-3);font:400 17px/1.4 var(--f);opacity:var(--g)}
-.pile-in{position:relative;height:clamp(320px,42vw,520px);margin-top:-30px}
-.ph{all:unset;cursor:zoom-in;position:absolute;left:50%;top:46%;width:calc(var(--w) * 1%);aspect-ratio:4/3;border-radius:14px;overflow:hidden;
-  box-shadow:0 2px 4px rgba(16,20,28,.08),0 28px 50px -24px rgba(16,20,28,.45);
-  translate:calc(-50% + var(--x) * (2.1 - var(--g)) * 1%) calc(-50% + var(--y) * (2.6 - var(--g) * 1.4) * 1%);rotate:calc(var(--r) * (1.8 - var(--g) * .8) * 1deg);
-  transition:translate .2s linear,rotate .2s linear,scale .5s var(--out),box-shadow .4s;z-index:calc(1 + var(--i))}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph:hover{scale:1.04}
-.ph:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.ph.up{cursor:zoom-out;z-index:20;position:fixed;left:50%;top:50%;width:min(86vw,980px);translate:-50% -50%;rotate:0deg;scale:1;animation:lift .55s var(--out);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
-@keyframes lift{from{opacity:.4;scale:.6}}
-.pile-scrim{all:unset;position:fixed;inset:0;z-index:15;background:color-mix(in srgb,var(--paper) 70%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fin .4s var(--out)}
-@keyframes fin{from{opacity:0}}
+/* ---------- playground pile on the homepage ---------- */
+.play2{position:relative;padding:clamp(120px,14vw,180px) 0 clamp(60px,8vw,100px);overflow:clip}
+.pp{--g:0;position:relative;width:min(1200px,100% - 2*var(--pad));margin:0 auto;text-align:center}
+.pp-stage{position:relative;height:clamp(380px,46vw,560px)}
+.pp-h{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:5;white-space:nowrap;
+  font:500 clamp(64px,11vw,150px)/1 var(--f);letter-spacing:-.05em;color:var(--ink);
+  filter:blur(calc((1 - var(--g)) * 22px));opacity:calc(.1 + var(--g) * .9);text-shadow:0 2px 30px var(--paper)}
+.pp-t{position:absolute;width:calc(var(--w) * 1%);aspect-ratio:4/3;border-radius:16px;overflow:hidden;isolation:isolate;background:var(--card);
+  left:calc(50% + var(--x) * (1 + (1 - var(--g)) * .9) * 1%);top:calc(50% + var(--y) * (1 + (1 - var(--g)) * 1.2) * 1.6%);translate:-50% -50%;
+  box-shadow:0 1px 2px var(--shade),0 26px 50px -26px rgba(16,20,28,.4),inset 0 0 0 1px var(--line);
+  rotate:calc(var(--r) * (2 - var(--g)) * 1deg);z-index:calc(1 + var(--i));transition:left .18s linear,top .18s linear,rotate .18s linear}
+.pp-t .ph-shot{scale:.9}
+.pp-go{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:11px 18px;border-radius:99px;text-decoration:none;
+  font:500 15px/1 var(--f);color:var(--ink);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,scale .15s var(--out)}
+.pp-go:hover{background:var(--rule)}.pp-go:active{scale:.97}
+.pp-go svg{transition:translate .3s var(--out)}.pp-go:hover svg{translate:3px 0}
+.pp-go:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- playground page ---------- */
+.pg{padding:clamp(120px,14vw,168px) 0 160px}
+.pg-h{max-width:calc(var(--col) + 2*var(--pad))}
+.pg-back{font:400 14px/1 var(--f);color:var(--ink-3);text-decoration:none}.pg-back:hover{color:var(--ink)}
+.pg-h h1{margin-top:28px;font:500 var(--fs-xl)/1 var(--f);letter-spacing:-.04em;color:var(--ink)}
+.pg-h p{margin-top:18px;max-width:30em;font:400 var(--fs-lead)/1.45 var(--f);color:var(--ink-3)}
+.pg-h p b{font-weight:400;color:var(--ink)}
+.pg-grid{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:24px;max-width:calc(var(--col) + 2*var(--pad))}
+.pg-t{margin:0;animation:pgin .8s var(--out) both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes pgin{from{opacity:0;translate:0 24px}}
+.pg-t.w{grid-column:span 2}
+.pg-c{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;isolation:isolate;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.pg-t.w .pg-c{aspect-ratio:8/3.05}
+.pg-t.t .pg-c{aspect-ratio:4/3}
+.pg-t figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font:400 14px/1.4 var(--f);color:var(--ink-3)}
+.pg-t figcaption b{font-weight:500;color:var(--ink)}
+.pg-c:hover .ph-shot{translate:0 -6px}.pg-c:hover .ph-shot.phone{translate:-50% -6px}
+@media(max-width:860px){.pg-grid{grid-template-columns:1fr 1fr}.pg-t.w{grid-column:span 2}}
+@media(max-width:560px){.pg-grid{grid-template-columns:1fr}.pg-t.w{grid-column:auto}.pg-t.w .pg-c{aspect-ratio:4/3}}
 
 /* ---------- about: same content, more air ---------- */
 .about2{padding-top:clamp(80px,10vw,120px)}
@@ -154,11 +162,11 @@
   .ph-shot.phone{width:46%}
   .ph-duo .ph-shot.phone{left:60%;width:42%}.ph-duo .ph-shot.phone.back{left:32%;width:38%}
   .ph-sys .ly{width:74%}
-  .pile-in{height:300px}
-  .ph{width:calc(var(--w) * 1.6%)}
+  .pp-stage{height:340px}
+  .pp-t{width:calc(var(--w) * 1.7%)}
   .stack-c{height:220px}
 }
 @media(prefers-reduced-motion:reduce){
-  .sl,.sl-bg,.ph-shot,.ph{transition:none!important}
-  .pile-h{filter:none;opacity:1}.pile-sub{opacity:1}
+  .sl,.sl-bg,.ph-shot,.pp-t{transition:none!important}
+  .pp-h{filter:none;opacity:1}.pg-t{animation:none}
 }

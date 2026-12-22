@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { CHAPTERS } from '@/data/chapters';
 import ChapterRow from '@/components/premium/Chapter';
 import Dock from '@/components/premium/Dock';
-import Pile from '@/components/premium/Pile';
+import PlayPile from '@/components/premium/PlayPile';
 import Stack from '@/components/premium/Stack';
 import { Bar, Sheet, FilmDialog, InspectOverlay } from '@/components/Chrome';
 import HomeEffects from '@/components/HomeEffects';
@@ -26,15 +26,18 @@ export default function Home() {
     <div className="cap wrap"><p><b>Sanyam Sharma</b><br />Product designer at Psquare</p><p className="r">Product design on the surface.<br />Design systems underneath.</p></div>
   </section>
 
-  <section className="w2" id="work" aria-labelledby="work-h">
-    <div className="w2-in">
-      <p className="hi">I'm Sanyam Sharma</p>
-      <p className="hi-sub">A product designer who takes products from zero to one, <b>and builds the design systems they stand on.</b></p>
-      <p className="chips"><span>Designing at</span><a href="https://psquarecompany.com" target="_blank" rel="noopener">@ Psquare</a><span>Building</span><a href="/work/era">@ ERA</a></p>
-      <h2 className="lw" id="work-h">Latest work</h2>
-    </div>
-    {CHAPTERS.map((c) => <ChapterRow key={c.id} c={c} />)}
-    <div className="w2-in">
+  <section className="layer wrap" id="work" aria-labelledby="sf-h">
+    <h2 className="strata" id="sf-h">Products I design at Psquare</h2>
+    <div className="intro"><p>Five of the nine, from elevator sales to AI interiors. Most of them sit on the design system below.</p></div>
+  </section>
+  <ChapterRow c={CHAPTERS[0]} />
+
+  <section className="layer wrap" id="foundation" aria-labelledby="fd-h">
+    <h2 className="strata" id="fd-h">And the systems underneath them</h2>
+    <div className="intro"><p>Two design systems: the one under Psquare's products, and ERA, my own, to see how far one set of tokens can stretch.</p></div>
+  </section>
+  <ChapterRow c={CHAPTERS[1]} />
+  <div className="wrap">
     <div className="ai path ai2">
       <h3>And where AI fits in</h3>
       <p className="ai-l">I set systems up so AI tools can work with them, and I stay the one who decides what ships. ERA is the clearest example.</p>
@@ -45,11 +48,10 @@ export default function Home() {
       </ol>
       <a className="ln res" href="https://darkhack4949.github.io/Era-Design-Foundation-Story-book/" target="_blank" rel="noopener">See ERA's Storybook</a>
     </div>
-    </div>
-  </section>
+  </div>
 
-  <section className="photos2" id="photos" aria-labelledby="photos-h">
-    <Pile />
+  <section className="play2" id="playground" aria-labelledby="play-h">
+    <PlayPile />
   </section>
 
   <section className="layer wrap about2" id="about" aria-label="About">
@@ -78,6 +80,12 @@ export default function Home() {
           <li><span className="when">2023 to 2025</span><h4>Freelance product designer</h4><p>Client work alongside an independent design lead. Most recent: <a className="ln" href="https://cloudtenhq.com" target="_blank" rel="noopener">cloudtenhq.com</a></p></li>
           <li><span className="when">2025 to now</span><h4>UX/UI Designer and Design Systems Specialist</h4><p>Psquare Company. Nine products, sole owner of the design system, and the Framer sites for <a className="ln" href="https://slinetech.com" target="_blank" rel="noopener">slinetech.com</a> and <a className="ln" href="https://acubesolutions.us" target="_blank" rel="noopener">acubesolutions.us</a>. Also designed and built the new Psquare Company website, launching soon. <a className="ln" href="https://psquareweb.vercel.app/" target="_blank" rel="noopener">Preview it</a></p></li>
         </ol>
+      </div>
+      <div className="bx photo" aria-roledescription="carousel" aria-label="Photography">
+        <div className="ph-st"><img src="/media/hills.webp" style={{objectPosition:'50% 62%'} as CSSProperties} alt="A river running down a green valley in the hills" loading="lazy" decoding="async" className="on" /><img src="/media/photos/p1.webp" style={{objectPosition:'50% 62%'} as CSSProperties} alt="Snow peaks above a forested ridge" loading="lazy" decoding="async" /><img src="/media/photos/p2.webp" style={{objectPosition:'50% 55%'} as CSSProperties} alt="Orchard trees in evening light below the mountains" loading="lazy" decoding="async" /><img src="/media/photos/p3.webp" style={{objectPosition:'50% 70%'} as CSSProperties} alt="A hill village with a temple tower under snow mountains" loading="lazy" decoding="async" /><img src="/media/photos/p5.webp" style={{objectPosition:'50% 40%'} as CSSProperties} alt="Prayer flags over a mountain valley" loading="lazy" decoding="async" /><img src="/media/photos/p6.webp" style={{objectPosition:'50% 85%'} as CSSProperties} alt="Evening clouds over the hills" loading="lazy" decoding="async" /></div>
+        <div className="ph-t"><h3>Photography</h3><p>Mostly the hills back home.</p></div>
+        <div className="ph-d" role="tablist"><button type="button" aria-label="Photo 1 of 6" aria-current="true"></button><button type="button" aria-label="Photo 2 of 6"></button><button type="button" aria-label="Photo 3 of 6"></button><button type="button" aria-label="Photo 4 of 6"></button><button type="button" aria-label="Photo 5 of 6"></button><button type="button" aria-label="Photo 6 of 6"></button></div>
+        <div className="ph-nav"><button type="button" className="ph-prev" aria-label="Previous photo"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button><button type="button" className="ph-next" aria-label="Next photo"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8 4.5l5.5 5.5L8 15.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div>
       </div>
     </div>
   </section>
