@@ -166,6 +166,8 @@ function loop(now){
   raf=(building||moving)?requestAnimationFrame(loop):0;
 }
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+/* the 3D hero is opt-in while we compare: add ?hero=3d to the address */
+if(!reduce&&/[?&]hero=3d/.test(location.search)){const gl=document.createElement('canvas');if(gl.getContext('webgl2')||gl.getContext('webgl'))Promise.resolve(window.__plGate).then(()=>import('./hero3d')).then(m=>m.startHero3D(hero,cv)).catch(()=>{cv.style.visibility=''})}
 if(fine&&!reduce){hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();ptr.tx=e.clientX-b.left;ptr.ty=e.clientY-b.top;if(ptr.amp<.01){ptr.x=ptr.tx;ptr.y=ptr.ty}ptr.tamp=1;kick()});hero.addEventListener('pointerleave',()=>{ptr.tamp=0;kick()})}
 if(!reduce){hero.addEventListener('click',e=>{if(settle>.05||e.target.closest('a,button'))return;const b=hero.getBoundingClientRect();rip.push({x:e.clientX-b.left,y:e.clientY-b.top,t:performance.now()});if(rip.length>3)rip.shift();kick()})}
 let rz;const start=()=>{build();t0=performance.now();kick();root.classList.add('ready')};
