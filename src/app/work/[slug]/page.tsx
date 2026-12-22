@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { CASES, ORDER, type CaseStudy, type Media } from '@/data/cases';
 import { Bar, Sheet, FilmDialog, InspectOverlay, Colophon } from '@/components/Chrome';
 import CaseEffects from '@/components/CaseEffects';
+import CaseDemo from '@/components/CaseDemos';
 import '@/styles/case.css';
 
 /* Inside the homepage sheet: drop the page chrome, hand home links and Esc back to the sheet. */
@@ -65,6 +66,11 @@ function Figure({ m, name }: { m: Media; name: string }) {
   );
 }
 
+/* **like this** marks the one line in a beat that carries the point; it is set in full ink */
+function Ink({ t }: { t: string }) {
+  return <>{t.split(/(\*\*[^*]+\*\*)/).map((x, i) => (x.startsWith('**') ? <b key={i}>{x.slice(2, -2)}</b> : x))}</>;
+}
+
 function Cover({ c }: { c: CaseStudy }) {
   if (c.vid)
     return (
@@ -107,8 +113,9 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <Sheet home={false} />
       <main id="top" className="wrap cs" tabIndex={-1} data-slug={slug} style={{ '--tint': c.tint } as CSSProperties}>
         <a className="cs-back" href={`/#${backTo}`} id="back">Back to work</a>
-        <h1>
-          {c.n.split(' ').map((w, k) => (
+        {c.tag && <p className="cs-tag">{c.tag}</p>}
+        <h1 className={c.title ? 'long' : undefined}>
+          {(c.title || c.n).split(' ').map((w, k) => (
             <span key={k}>
               {k > 0 && ' '}
               <span className="cs-wd"><span style={{ '--dl': `${(0.08 + k * 0.06).toFixed(2)}s` } as CSSProperties}>{w}</span></span>
@@ -128,21 +135,36 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </div>
         )}
         <Cover c={c} />
-        {c.s.map((s) => (
-          <section className="cs-sec" key={s.h}>
-            <div className="cs-row">
-              <h2>{s.h}</h2>
-              <div>
-                {s.lead && <p className="lead">{s.lead}</p>}
-                {s.items && (
-                  <ul>{s.items.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
-                )}
-                {s.note && <p className="note">{s.note}</p>}
-              </div>
+        {c.story ? c.story.map((b) => (
+          <section className={`bt${b.done ? ' bt-done' : ''}`} key={b.h}>
+            <div className="bt-t">
+              {b.label && <p className="bt-l">{b.label}</p>}
+              <h2>{b.h}</h2>
+              <p className="bt-b"><Ink t={b.b} /></p>
             </div>
-            {s.media && <div className="cs-media">{s.media.map((m) => <Figure key={m.cap} m={m} name={c.n} />)}</div>}
+            {b.demo && <CaseDemo k={b.demo} cap={b.cap} />}
+            {b.done && (
+              <ul className="bt-res">{b.done.map(([k, d]) => <li key={k}><b>{k}</b><span>{d}</span></li>)}</ul>
+            )}
+            {b.media && <div className="cs-media">{b.media.map((m) => <Figure key={m.cap} m={m} name={c.n} />)}</div>}
           </section>
-        ))}
+        )) : (
+          <>{c.s.map((s) => (
+            <section className="cs-sec" key={s.h}>
+              <div className="cs-row">
+                <h2>{s.h}</h2>
+                <div>
+                  {s.lead && <p className="lead">{s.lead}</p>}
+                  {s.items && (
+                    <ul>{s.items.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
+                  )}
+                  {s.note && <p className="note">{s.note}</p>}
+                </div>
+              </div>
+              {s.media && <div className="cs-media">{s.media.map((m) => <Figure key={m.cap} m={m} name={c.n} />)}</div>}
+            </section>
+          ))}</>
+        )}
         <a className="cs-next" href={`/work/${nextSlug}`}><span>Next</span><b>{next.n}</b></a>
         <footer className="cs-foot">
           <p>© 2026 Sanyam Sharma · Updated December 2026</p>

@@ -13,7 +13,22 @@ export type Section = {
   media?: Media[];
 };
 
+/* A beat is one short section of a story-style case study: a small label, a heading that reads
+   like a sentence, one to three sentences with the key line in **ink**, then something to try. */
+export type Beat = {
+  label?: string;
+  h: string;
+  b: string;
+  demo?: 'stretch' | 'pipeline' | 'scroll' | 'ship' | 'tree' | 'layers';
+  cap?: string;
+  media?: Media[];
+  done?: [string, string][];
+};
+
 export type CaseStudy = {
+  tag?: string;         // small label above the title
+  title?: string;       // the title as a sentence, when it differs from the name
+  story?: Beat[];       // story layout; when present it replaces s
   n: string;            // name
   k: string;            // kind, shown under the title in previews
   y: string;            // year
@@ -33,7 +48,26 @@ export type CaseStudy = {
 };
 
 export const CASES: Record<string, CaseStudy> = {
-'sline-sales':{mac:'/media/dev/sline-sales-mac.webp',phone:'/media/dev/sline-sales-iphone.webp',n:'Sline Sales',k:'Elevator sales and delivery',y:'2026',tint:'#DFE5EE',cover:'/media/cover-sales.webp',
+'sline-sales':{
+ tag:'Case study · Psquare, for Sline Elevator',
+ title:'Sline Sales, from the first call to a running lift',
+ story:[
+  {h:'One deal, six handoffs',b:'Selling an elevator isn\'t one sale. **It\'s a lead, a quote, a contract, a payment plan, a shipment and an installation**, and different people own each step. Before Sline Sales, most of that lived in calls and chats.',demo:'stretch',cap:'Switch between how a deal used to travel and how it moves now'},
+  {label:'The problem',h:'Nobody could see the whole deal',b:'Where a lead stood sat in people\'s heads. Payments and shipments were tracked apart, so **a delay on one side could quietly hit the other**. And the CEO couldn\'t see sales and the team\'s workload together.'},
+  {label:'The pipeline',h:'Six stages everyone reads the same way',b:'**Every lead moves through the same six stages**, from new lead to job won, so a salesperson and the CEO look at a deal and see the same thing. Drag a lead across.',demo:'pipeline',cap:'The real stages from the product. Drag a card, or focus one and use the arrow keys',
+   media:[{t:'web',src:'/media/case/sline_sales_web_02.webp',cap:'The leads board in the product'}]},
+  {label:'Key decisions',h:'Dashboards that never scroll away',b:'A leader opens the dashboard to scan, not to read. So **the page itself never scrolls, the cards do**, and the overview never moves out from under you.',demo:'scroll',cap:'Scroll inside the frame in both modes and watch what stays put'},
+  {h:'Shipments and payments, side by side',b:'Each order shows where it is between factory, port, customs and site. **A held shipment shows up next to the payment it holds up**, before it turns into a surprise.',demo:'ship',cap:'Drag the shipment along, then hold it at customs',
+   media:[{t:'web',src:'/media/case/sline_sales_web_04.webp',cap:'Shipments from factory to site, in the product'}]},
+  {h:'Projects, then departments, then tasks',b:'**Work is structured the way the company is.** Each project has departments, and each department\'s tasks move through to do, in progress and overdue.',demo:'tree',cap:'Open a department and tap a task to move it along',
+   media:[{t:'web',src:'/media/case/sline_sales_web_06.webp',cap:'Project overview after the sale'}]},
+  {label:'Underneath',h:'One design system under almost every screen',b:'I built the system alongside the product. **Almost every screen is made from it**, so a change to one token carries through everywhere it\'s used.',demo:'layers',cap:'Pull the layers apart, then switch the theme and watch one token change the button'},
+  {label:'On mobile',h:'The field side, sized for a phone',b:'Sales, team view, shipments, payments and the elevator catalogue. **The same product, for people who aren\'t at a desk.**',
+   media:[{t:'phones',img:'/media/case/trio-1.webp',src:['/media/case/sline_sales_mobile_01.webp','/media/case/sline_sales_mobile_05.webp','/media/case/sline_sales_mobile_04.webp'],cap:'Sales home, shipment tracking and payment milestones'}]},
+  {label:'Where it stands',h:'In use at Sline Elevator',b:'Internal tools are still real products. Here\'s where this one is today.',
+   done:[['In use','inside Sline Elevator, and working well'],['Shown','at industry exhibitions and summits, including Chicago and China'],['Launch film','made by me, for its launch']]}
+ ],
+ mac:'/media/dev/sline-sales-mac.webp',phone:'/media/dev/sline-sales-iphone.webp',n:'Sline Sales',k:'Elevator sales and delivery',y:'2026',tint:'#DFE5EE',cover:'/media/cover-sales.webp',
  one:'An elevator business runs from a first phone call to a lift running in someone\'s building, months later. Sline Sales holds that whole stretch in one place: leads, quotes, payment milestones, shipments from factory to site and the team doing the work.',
  facts:[['Role','Product and design system designer, 0 to 1'],['Platforms','Web and mobile'],['Year','2026'],['Status','In use at Sline Elevator']],
  film:'/media/sales-film.mp4',
