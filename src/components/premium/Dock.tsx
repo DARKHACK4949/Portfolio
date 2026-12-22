@@ -17,6 +17,31 @@ export default function Dock({ mode, next, page }: { mode: 'home' | 'case'; next
   const [p, setP] = useState(0);
   const [here, setHere] = useState(page || 'work');
   const raf = useRef(0);
+  const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const nav = useRef<HTMLElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
+
+  /* menu: Esc or a click outside closes it and hands focus back to the chevron */
+  useEffect(() => {
+    if (!open) return;
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); more.current?.focus(); } };
+    const out = (e: PointerEvent) => { if (nav.current && !nav.current.contains(e.target as Node)) setOpen(false); };
+    addEventListener('keydown', key);
+    addEventListener('pointerdown', out);
+    nav.current?.querySelector<HTMLElement>('.dk-menu a, .dk-menu button')?.focus({ preventScroll: true });
+    return () => { removeEventListener('keydown', key); removeEventListener('pointerdown', out); };
+  }, [open]);
+
+  /* the bar's switch already owns the circular reveal and the saved choice, so reuse it */
+  const pick = (t: 'light' | 'dark') => (e: React.MouseEvent) => {
+    if (document.documentElement.getAttribute('data-theme') === t) return;
+    const b = document.getElementById('theme');
+    if (b) { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); b.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); }
+    else { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch { /* storage off */ } }
+    setTheme(t);
+  };
 
   useEffect(() => {
     const ids = ['work', 'playground', 'about'];
@@ -40,6 +65,7 @@ export default function Dock({ mode, next, page }: { mode: 'home' | 'case'; next
   }, [mode, page]);
 
   const jump = (id: string) => (e: React.MouseEvent) => {
+    setOpen(false);
     const el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
@@ -65,14 +91,32 @@ export default function Dock({ mode, next, page }: { mode: 'home' | 'case'; next
       </nav>
     );
 
+  const label = (id: string) => id[0].toUpperCase() + id.slice(1);
   return (
-    <nav className={`dock home${small ? ' small' : ''}${hide ? ' hide' : ''}`} aria-label="Sections">
+    <nav ref={nav} className={`dock home${small ? ' small' : ''}${hide && !open ? ' hide' : ''}${open ? ' open' : ''}`} aria-label="Sections">
+      <div className="dk-menu" id="dk-menu" hidden={!open}>
+        <div className="dk-seg" role="group" aria-label="Theme">
+          <i style={{ translate: theme === 'dark' ? '100% 0' : '0 0' }} aria-hidden="true" />
+          {(['light', 'dark'] as const).map((t) => (
+            <button key={t} type="button" aria-pressed={theme === t} onClick={pick(t)}>{label(t)}</button>
+          ))}
+        </div>
+        <ul>
+          {(['work', 'playground', 'about'] as const).map((id) => (
+            <li key={id}><a href={id === 'playground' ? '/playground' : `/#${id}`} onClick={id === 'playground' ? () => setOpen(false) : jump(id)}>{id === 'playground' ? 'Playground' : label(id)}<em>{id === 'playground' ? 'All interactions' : id === 'work' ? 'Products and systems' : 'Who I am'}</em></a></li>
+          ))}
+          <li><a href="/media/Sanyam_Sharma_Resume.pdf" target="_blank" rel="noopener" onClick={() => setOpen(false)}>Resume<em>PDF, opens in a new tab</em></a></li>
+        </ul>
+      </div>
       {(['work', 'playground', 'about'] as const).map((id) => (
-        <a key={id} href={id === 'playground' && page ? '/playground' : `/#${id}`} onClick={jump(id)} className={here === id ? 'on' : ''} aria-current={here === id ? 'true' : undefined} data-tip={id[0].toUpperCase() + id.slice(1)}>
+        <a key={id} href={id === 'playground' && page ? '/playground' : `/#${id}`} onClick={jump(id)} className={`dk-i${here === id ? ' on' : ''}`} aria-current={here === id ? 'true' : undefined}>
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{ICON[id]}</g></svg>
-          <span>{id[0].toUpperCase() + id.slice(1)}</span>
+          <span>{label(id)}</span>
         </a>
       ))}
+      <button ref={more} type="button" className="dk-more" aria-expanded={open} aria-controls="dk-menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}>
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5.5 12l4.5-4.5 4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
     </nav>
   );
 }

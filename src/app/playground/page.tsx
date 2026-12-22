@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import type { CSSProperties } from 'react';
 import { PLAY } from '@/data/chapters';
 import { Bar } from '@/components/Chrome';
-import { Placeholder } from '@/components/premium/Chapter';
+import PlayView from '@/components/premium/PlayView';
 import Dock from '@/components/premium/Dock';
 import ThemeButton from '@/components/premium/ThemeButton';
 import '@/styles/home.css';
@@ -24,17 +23,7 @@ export default function Playground() {
           <h1>Playground</h1>
           <p>Small interactions, pulled out of the products I design and out of this site. <b>Each one is a decision you can feel</b>, not just see.</p>
         </header>
-        <div className="pg-grid wrap">
-          {PLAY.map((p, i) => (
-            <figure key={p.name} className={`pg-t${p.size ? ` ${p.size}` : ''}`} style={{ '--i': i } as CSSProperties}>
-              <div className="pg-c reel" data-t={p.t}>
-                <span className="sl-bg" />
-                <Placeholder s={{ shape: p.shape }} />
-              </div>
-              <figcaption><b>{p.name}</b><span>{p.from}</span></figcaption>
-            </figure>
-          ))}
-        </div>
+        <PlayView items={PLAY} />
       </main>
       <Dock mode="home" page="playground" />
       <ThemeButton />
