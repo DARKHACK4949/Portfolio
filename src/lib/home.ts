@@ -3,6 +3,7 @@
    smooth scroll, menu, theme switch, photo carousel, clock and copy-to-clipboard.
    Ported as-is from the hand-built version, which is why it talks to the DOM directly. */
 import Lenis from 'lenis';
+import { driveLenis } from './motion';
 
 export function initHome() {
 
@@ -174,7 +175,7 @@ addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{build();t0=-1
 /* smooth scroll + bar */
 let lenis=null;const bar=document.getElementById('bar');let last=0;
 const onY=y=>{if(!reduce&&H){const ns=Math.min(1,Math.max(0,y/H));if(Math.abs(ns-settle)>.002&&(ns<1||settle<1)){settle=ns;if(!raf)render(1e12)}}bar.classList.toggle('solid',y>16);bar.classList.toggle('away',y>last&&y>innerHeight*.8&&!root.classList.contains('menu-open'));last=y};
-if(!reduce){lenis=new Lenis({lerp:.085,wheelMultiplier:.95});if(root.classList.contains('pload-on')){lenis.stop();Promise.resolve(window.__plGate).then(()=>{scrollTo(0,0);lenis.scrollTo(0,{immediate:true});lenis.start()})}lenis.on('scroll',e=>onY(e.scroll));const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}else addEventListener('scroll',()=>onY(scrollY),{passive:true});
+if(!reduce){lenis=new Lenis({lerp:.085,wheelMultiplier:.95});if(root.classList.contains('pload-on')){lenis.stop();Promise.resolve(window.__plGate).then(()=>{scrollTo(0,0);lenis.scrollTo(0,{immediate:true});lenis.start()})}lenis.on('scroll',e=>onY(e.scroll));driveLenis(lenis)}else addEventListener('scroll',()=>onY(scrollY),{passive:true});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'),t=id==='#top'?document.body:document.querySelector(id);if(!t)return;e.preventDefault();closeMenu();if(lenis)lenis.scrollTo(id==='#top'?0:t,{offset:-40,duration:1.4});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
 
 /* menu */

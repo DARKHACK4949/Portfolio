@@ -4,6 +4,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { PLAY } from '@/data/chapters';
 import { Placeholder } from './Chapter';
+import { motion } from '@/lib/motion';
 
 /* where each tile lands, in % of the stage, plus its tilt and width */
 const SPOTS = [
@@ -17,17 +18,14 @@ export default function PlayPile() {
   useEffect(() => {
     const el = box.current!;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.setProperty('--g', '1'); return; }
-    let raf = 0;
-    const paint = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const g = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.55 + r.height * 0.45)));
-      el.style.setProperty('--g', g.toFixed(3));
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(paint); };
-    addEventListener('scroll', on, { passive: true });
-    paint();
-    return () => removeEventListener('scroll', on);
+    /* scrubbed, so the pile follows the scroll with a little give instead of snapping to it */
+    const { gsap } = motion();
+    const st = { g: 0 };
+    const tw = gsap.to(st, {
+      g: 1, ease: 'none', onUpdate: () => el.style.setProperty('--g', st.g.toFixed(3)),
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'center 62%', scrub: 0.6 },
+    });
+    return () => { tw.scrollTrigger?.kill(); tw.kill(); };
   }, []);
 
   return (

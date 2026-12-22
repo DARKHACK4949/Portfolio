@@ -2,6 +2,7 @@
 /* Case study behaviour: back link, film, bar, menu, theme, the reveal motion and smooth scroll.
    Ported from the hand-built version, so it talks to the DOM directly. */
 import Lenis from 'lenis';
+import { driveLenis } from './motion';
 
 export function initCase() {
 {
@@ -53,7 +54,7 @@ if(!reduce){
  let ticking=false;const drift=()=>{ticking=false;if(!cover)return;const r=cover.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));cover.style.setProperty('--py',(p*-28).toFixed(1)+'px')};
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(drift)}},{passive:true});drift();
  /* smooth scroll, paused while the menu or the film is open */
- {const lenis=new Lenis({lerp:.085,wheelMultiplier:.95});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r);
+ {const lenis=new Lenis({lerp:.085,wheelMultiplier:.95});driveLenis(lenis);
   new MutationObserver(()=>root.classList.contains('menu-open')?lenis.stop():lenis.start()).observe(root,{attributes:true,attributeFilter:['class']});
   const dlg=document.querySelector('.film');if(dlg){new MutationObserver(()=>dlg.open?lenis.stop():lenis.start()).observe(dlg,{attributes:true,attributeFilter:['open']})}
   const tt=document.getElementById('totop');if(tt)tt.addEventListener('click',ev=>{ev.stopImmediatePropagation();ev.preventDefault();lenis.scrollTo(0,{duration:1.6})},true);
