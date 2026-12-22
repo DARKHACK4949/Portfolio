@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { CHAPTERS } from '@/data/chapters';
 import ChapterRow from '@/components/premium/Chapter';
 import Dock from '@/components/premium/Dock';
+import CaseSheet from '@/components/premium/CaseSheet';
 import PlayPile from '@/components/premium/PlayPile';
 import { Bar, Sheet, FilmDialog, InspectOverlay } from '@/components/Chrome';
 import HomeEffects from '@/components/HomeEffects';
@@ -112,6 +113,7 @@ export default function Home() {
       {/* Chrome and Edge render a case study in the background as you hover its card, so it opens instantly */}
       <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prerender: [{ where: { href_matches: '/work/*' }, eagerness: 'moderate' }] }) }} />
       <Dock mode="home" />
+      <CaseSheet />
       <HomeEffects />
     </>
   );

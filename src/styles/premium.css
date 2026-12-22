@@ -201,3 +201,26 @@
   .pp-h{filter:none;opacity:1}.pg-t{animation:none}
   .dk-menu,.dk-seg i,.dk-more svg{transition:none!important}
 }
+
+/* ---------- case study sheet ---------- */
+.csh{position:fixed;inset:0;z-index:90}
+.csh[hidden]{display:none}
+.csh-scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.csh-sheet{position:absolute;left:0;right:0;top:20px;height:calc(100% - 20px + 48px);background:var(--paper);border-radius:28px 28px 0 0;overflow:hidden;
+  box-shadow:0 -1px 0 var(--line),0 -24px 64px -24px var(--shade);will-change:clip-path,transform}
+.csh-top{position:absolute;inset:0 0 auto;height:44px;z-index:2;cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(var(--paper) 40%,color-mix(in srgb,var(--paper) 0%,transparent))}
+.csh-sheet.dragging .csh-top{cursor:grabbing}
+.csh-grab{width:44px;height:5px;border-radius:9px;background:var(--rule);transition:background .2s,width .3s var(--out)}
+.csh-top:hover .csh-grab{background:var(--ink-3);width:52px}
+.csh-x{all:unset;cursor:pointer;position:absolute;right:max(14px,calc(var(--edge) - 12px));top:8px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+  color:var(--ink);background:var(--paper-2);transition:scale .15s var(--out),background .2s}
+.csh-x:hover{background:var(--rule)}.csh-x:active{scale:.94}
+.csh-x:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.csh iframe{display:block;width:100%;height:calc(100% - 48px);border:0;background:var(--paper)}
+.sheet-open{overflow:hidden}
+.sheet-open .dock{opacity:0;pointer-events:none}
+.sheet-open #top{border-radius:28px;overflow:clip}
+.sh-ghost{border-radius:28px;overflow:hidden}
+@media(max-width:700px){.csh-sheet{top:10px;height:calc(100% - 10px + 48px)}}
+html.sheet-open{background:var(--paper-2)}

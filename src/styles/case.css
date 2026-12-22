@@ -320,3 +320,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .mo-on .cs-cover.dev.lit.settled>.cv{transition:opacity .45s var(--out)}
 @media(prefers-reduced-motion:reduce){.mo-on .cs-cover.dev>.cv{opacity:1;translate:none}}
 @media(max-width:700px){.cs-cover.dev{aspect-ratio:1/1;border-radius:20px}.cs-cover.dev .cv-mac,.cs-cover.dev.has-ph .cv-mac{left:4%;width:92%;bottom:12%}.cs-cover.dev.has-ph .cv-mac{left:14%;width:84%;bottom:16%}.cs-cover.dev .cv-ph{left:4%;width:24%;bottom:8%}}
+
+/* shown inside the homepage sheet: the sheet supplies its own top, so the page chrome steps aside */
+.in-sheet #bar,.in-sheet #sheet,.in-sheet #menu,.in-sheet .cs-back{display:none!important}
+.in-sheet .cs{padding-top:clamp(40px,6vw,72px)}

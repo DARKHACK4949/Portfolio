@@ -6,6 +6,9 @@ import { Bar, Sheet, FilmDialog, InspectOverlay, Colophon } from '@/components/C
 import CaseEffects from '@/components/CaseEffects';
 import '@/styles/case.css';
 
+/* Inside the homepage sheet: drop the page chrome, hand home links and Esc back to the sheet. */
+const IN_SHEET = `{if(self!==top&&/[?&]sheet/.test(location.search)){const R=document.documentElement;R.classList.add('in-sheet');const say=m=>parent.postMessage(m,location.origin);addEventListener('keydown',e=>{if(e.key==='Escape')say({sheet:'close'})});document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;const h=a.getAttribute('href');if(h==='/'||h.startsWith('/#')){e.preventDefault();say(h==='/'||h==='/#top'?{sheet:'close'}:{sheet:'home',to:h})}else if(h.startsWith('/work/')&&!h.includes('?')){e.preventDefault();location.href=h+'?sheet'}})}}`;
+
 /* A case study always opens at its start; only the back button keeps a scroll position. */
 const OPEN_AT_TOP = `{let nt='navigate';try{nt=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate'}catch(e){}if(nt!=='back_forward'){try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);addEventListener('pagehide',()=>{try{history.scrollRestoration='auto'}catch(e){}})}}`;
 
@@ -99,7 +102,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: OPEN_AT_TOP }} />
+      <script dangerouslySetInnerHTML={{ __html: IN_SHEET + OPEN_AT_TOP }} />
       <Bar home={false} />
       <Sheet home={false} />
       <main id="top" className="wrap cs" tabIndex={-1} data-slug={slug} style={{ '--tint': c.tint } as CSSProperties}>
