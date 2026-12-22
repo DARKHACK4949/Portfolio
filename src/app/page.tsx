@@ -1,10 +1,14 @@
 import type { CSSProperties } from 'react';
-import { WORK } from '@/data/work';
-import { WorkCard } from '@/components/Card';
+import { CHAPTERS } from '@/data/chapters';
+import ChapterRow from '@/components/premium/Chapter';
+import Dock from '@/components/premium/Dock';
+import Pile from '@/components/premium/Pile';
+import Stack from '@/components/premium/Stack';
 import { Bar, Sheet, FilmDialog, InspectOverlay } from '@/components/Chrome';
 import HomeEffects from '@/components/HomeEffects';
 import { PRELOAD_DECIDE, PRELOAD_RUN } from '@/lib/preloader-inline';
 import '@/styles/home.css';
+import '@/styles/premium.css';
 
 export default function Home() {
   return (
@@ -22,29 +26,16 @@ export default function Home() {
     <div className="cap wrap"><p><b>Sanyam Sharma</b><br />Product designer at Psquare</p><p className="r">Product design on the surface.<br />Design systems underneath.</p></div>
   </section>
 
-  <section className="layer wrap" id="surface" aria-labelledby="sf-h">
-    <h2 className="strata" id="sf-h">Products I design at Psquare</h2>
-    <div className="intro"><p>Five of the nine, from elevator sales to AI interiors. Most of them sit on the design system below.</p></div>
-    <div className="pile" id="pile">
-      <WorkCard w={WORK[0]} size="wide" />
-      <div className="col"><WorkCard w={WORK[1]} size="tall" /><WorkCard w={WORK[3]} /></div>
-      <div className="col"><WorkCard w={WORK[2]} /><WorkCard w={WORK[4]} size="tall" /></div>
-      <WorkCard w={WORK[5]} size="wide" />
+  <section className="w2" id="work" aria-labelledby="work-h">
+    <div className="w2-in">
+      <p className="hi">I'm Sanyam Sharma</p>
+      <p className="hi-sub">A product designer who takes products from zero to one, <b>and builds the design systems they stand on.</b></p>
+      <p className="chips"><span>Designing at</span><a href="https://psquarecompany.com" target="_blank" rel="noopener">@ Psquare</a><span>Building</span><a href="/work/era">@ ERA</a></p>
+      <h2 className="lw" id="work-h">Latest work</h2>
     </div>
-  </section>
-
-  <section className="layer wrap" id="foundation" aria-labelledby="fd-h">
-    <h2 className="strata" id="fd-h">And the systems underneath them</h2>
-    <div className="intro"><p>Two design systems: the one under Psquare's products, and ERA, my own, to see how far one set of tokens can stretch.</p></div>
-    <div className="pile sys">
-      <a className="tile card" href="/work/psquare-ds" data-p="psquare-ds" aria-label="Three products, three systems, read the case study"><div className="reel" data-t="psds" data-g="sq"><div className="bands" aria-hidden="true"><i style={{'--k':'7'} as CSSProperties}></i><i style={{'--k':'6'} as CSSProperties}></i><i style={{'--k':'5'} as CSSProperties}></i><i style={{'--k':'4'} as CSSProperties}></i><i style={{'--k':'3'} as CSSProperties}></i><i style={{'--k':'2'} as CSSProperties}></i><i style={{'--k':'1'} as CSSProperties}></i><i style={{'--k':'0'} as CSSProperties}></i></div><i className="tint" aria-hidden="true"></i><div className="ct"><p className="meta">3 systems, 268 variables each</p><h3>Three products, three systems</h3><p className="one">Reverse-engineered from what shipped: an audit, user flows and a system for each product, while delivery kept going.</p></div><div className="shot spec"><div className="iso-wrap" aria-hidden="true"><div className="iso">
-<div className="pl" style={{'--z':'0'} as CSSProperties}><span className="pl-l">Primitives</span><div className="g-row"><i style={{'--c':'#E44D23'} as CSSProperties}></i><i style={{'--c':'#892C1A'} as CSSProperties}></i><i style={{'--c':'#E441C6'} as CSSProperties}></i><i style={{'--c':'#B2462E'} as CSSProperties}></i><i style={{'--c':'#F08BDD'} as CSSProperties}></i><i style={{'--c':'#6C241A'} as CSSProperties}></i></div></div>
-<div className="pl" style={{'--z':'1'} as CSSProperties}><span className="pl-l">Semantic</span><div className="s-row"><b><i style={{'--c':'#E44D23'} as CSSProperties}></i>primary</b><b><i style={{'--c':'#F4F4F2'} as CSSProperties}></i>surface</b><b><i style={{'--c':'#D9DAD6'} as CSSProperties}></i>border</b></div></div>
-<div className="pl" style={{'--z':'2'} as CSSProperties}><span className="pl-l">Component</span><span className="c-btn">Save changes</span></div>
-</div></div></div><span className="go" aria-hidden="true"><span className="lbl">Read case study</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></div></a>
-      <a className="tile card" href="/work/era" data-p="era" aria-label="ERA, read the case study"><div className="reel" data-t="era" data-g="ring"><div className="bands" aria-hidden="true"><i style={{'--k':'7'} as CSSProperties}></i><i style={{'--k':'6'} as CSSProperties}></i><i style={{'--k':'5'} as CSSProperties}></i><i style={{'--k':'4'} as CSSProperties}></i><i style={{'--k':'3'} as CSSProperties}></i><i style={{'--k':'2'} as CSSProperties}></i><i style={{'--k':'1'} as CSSProperties}></i><i style={{'--k':'0'} as CSSProperties}></i></div><i className="tint" aria-hidden="true"></i><div className="ct"><p className="meta">762 variables, 3 brands</p><h3>ERA</h3><p className="one">A branded house: several brands on one system, each in light and dark, from one source. Published as a Figma library, a Storybook and a case study.</p></div><div className="shot spec"><div className="deck" aria-hidden="true"><div className="cd cd-l" style={{'--k':'0','--ec':'#5B5BD6','--er':'8px'} as CSSProperties}><p className="cd-h"><i></i>Iris<span>Light</span></p><span className="cd-b" style={{color:'#fff'} as CSSProperties}>Release payment</span><code>&lt;Button&gt;</code></div><div className="cd cd-d" style={{'--k':'1','--ec':'#3DB9CF','--er':'2px'} as CSSProperties}><p className="cd-h"><i></i>Cyan<span>Dark</span></p><span className="cd-b" style={{color:'#0E2A30'} as CSSProperties}>Release payment</span><code>&lt;Button&gt;</code></div><div className="cd cd-l" style={{'--k':'2','--ec':'#29A383','--er':'0px'} as CSSProperties}><p className="cd-h"><i></i>Jade<span>Light</span></p><span className="cd-b" style={{color:'#fff'} as CSSProperties}>Release payment</span><code>&lt;Button&gt;</code></div></div></div><span className="go" aria-hidden="true"><span className="lbl">Read case study</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></div></a>
-    </div>
-    <div className="ai path">
+    {CHAPTERS.map((c) => <ChapterRow key={c.id} c={c} />)}
+    <div className="w2-in">
+    <div className="ai path ai2">
       <h3>And where AI fits in</h3>
       <p className="ai-l">I set systems up so AI tools can work with them, and I stay the one who decides what ships. ERA is the clearest example.</p>
       <ol>
@@ -54,9 +45,14 @@ export default function Home() {
       </ol>
       <a className="ln res" href="https://darkhack4949.github.io/Era-Design-Foundation-Story-book/" target="_blank" rel="noopener">See ERA's Storybook</a>
     </div>
+    </div>
   </section>
 
-  <section className="layer wrap" id="bedrock" aria-label="About">
+  <section className="photos2" id="photos" aria-labelledby="photos-h">
+    <Pile />
+  </section>
+
+  <section className="layer wrap about2" id="about" aria-label="About">
     <div className="creed" aria-label="Why I build in layers">
       <p className="ml" style={{'--n':'0'} as CSSProperties}>Where I grew up, the old houses are built in layers.</p>
       <p className="ml" style={{'--n':'1'} as CSSProperties}>Stone, then wood, then stone again. No mortar.</p>
@@ -83,29 +79,33 @@ export default function Home() {
           <li><span className="when">2025 to now</span><h4>UX/UI Designer and Design Systems Specialist</h4><p>Psquare Company. Nine products, sole owner of the design system, and the Framer sites for <a className="ln" href="https://slinetech.com" target="_blank" rel="noopener">slinetech.com</a> and <a className="ln" href="https://acubesolutions.us" target="_blank" rel="noopener">acubesolutions.us</a>. Also designed and built the new Psquare Company website, launching soon. <a className="ln" href="https://psquareweb.vercel.app/" target="_blank" rel="noopener">Preview it</a></p></li>
         </ol>
       </div>
-      <div className="bx photo" aria-roledescription="carousel" aria-label="Photography">
-        <div className="ph-st"><img src="/media/hills.webp" style={{objectPosition:'50% 62%'} as CSSProperties} alt="A river running down a green valley in the hills" loading="lazy" decoding="async" className="on" /><img src="/media/photos/p1.webp" style={{objectPosition:'50% 62%'} as CSSProperties} alt="Snow peaks above a forested ridge" loading="lazy" decoding="async" /><img src="/media/photos/p2.webp" style={{objectPosition:'50% 55%'} as CSSProperties} alt="Orchard trees in evening light below the mountains" loading="lazy" decoding="async" /><img src="/media/photos/p3.webp" style={{objectPosition:'50% 70%'} as CSSProperties} alt="A hill village with a temple tower under snow mountains" loading="lazy" decoding="async" /><img src="/media/photos/p5.webp" style={{objectPosition:'50% 40%'} as CSSProperties} alt="Prayer flags over a mountain valley" loading="lazy" decoding="async" /><img src="/media/photos/p6.webp" style={{objectPosition:'50% 85%'} as CSSProperties} alt="Evening clouds over the hills" loading="lazy" decoding="async" /></div>
-        <div className="ph-t"><h3>Photography</h3><p>Mostly the hills back home.</p></div>
-        <div className="ph-d" role="tablist"><button type="button" aria-label="Photo 1 of 6" aria-current="true"></button><button type="button" aria-label="Photo 2 of 6"></button><button type="button" aria-label="Photo 3 of 6"></button><button type="button" aria-label="Photo 4 of 6"></button><button type="button" aria-label="Photo 5 of 6"></button><button type="button" aria-label="Photo 6 of 6"></button></div>
-        <div className="ph-nav"><button type="button" className="ph-prev" aria-label="Previous photo"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button><button type="button" className="ph-next" aria-label="Next photo"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M8 4.5l5.5 5.5L8 15.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div>
-      </div>
     </div>
   </section>
 
-  <section className="end wrap" id="contact" aria-labelledby="c-h">
-    <div className="end-in">
-      <h2 className="end-q" id="c-h">Building something that has to hold up?</h2>
-      <button className="end-mail" id="mail" aria-label="Copy email address sanyamsharma4978@gmail.com">sanyamsharma4978@<wbr />gmail.com</button>
-      <p className="end-hint" id="hint" aria-live="polite">Click to copy</p>
-      <p className="end-links"><a href="https://www.linkedin.com/in/sanyamsharma98/" target="_blank" rel="noopener">LinkedIn</a><a href="/media/Sanyam_Sharma_Resume.pdf" target="_blank" rel="noopener">Resume</a><span><span id="clock2">daytime</span> in Chandigarh</span></p>
+  <section className="end2" id="contact" aria-labelledby="c-h">
+    <div className="end2-in">
+      <div className="end2-l">
+        <h2 id="c-h">Let's get connected</h2>
+        <p>Building something that has to hold up? Copy my email, or stack a wall below and send me your score.</p>
+        <button className="end-mail" id="mail" aria-label="Copy email address sanyamsharma4978@gmail.com">sanyamsharma4978@<wbr />gmail.com</button>
+        <p className="end-hint" id="hint" aria-live="polite">Click to copy</p>
+      </div>
+      <ul className="end2-r">
+        <li><a href="https://www.linkedin.com/in/sanyamsharma98/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/media/Sanyam_Sharma_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
     </div>
-    <footer className="end-foot"><p>© 2026 Sanyam Sharma · Updated December 2026</p><p className="colo">Set in Instrument Sans on an 8px grid. <button type="button" data-ins aria-pressed="false">See how it's built</button><span className="ins-key"> or press G</span>.</p><a className="ln" href="#top" id="totop">Back to top</a></footer>
+    <Stack />
+    <footer className="end-foot end2-foot"><p>© 2026 Sanyam Sharma · <span id="clock2">daytime</span> in Chandigarh</p><p className="colo">Set in Instrument Sans on an 8px grid. <button type="button" data-ins aria-pressed="false">See how it's built</button><span className="ins-key"> or press G</span>.</p><a className="ln" href="#top" id="totop">Back to top</a></footer>
   </section>
 </main>
       <FilmDialog />
       <InspectOverlay />
       {/* Chrome and Edge render a case study in the background as you hover its card, so it opens instantly */}
       <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prerender: [{ where: { href_matches: '/work/*' }, eagerness: 'moderate' }] }) }} />
+      <Dock mode="home" />
       <HomeEffects />
     </>
   );
