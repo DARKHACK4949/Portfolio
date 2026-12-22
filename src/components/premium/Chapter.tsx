@@ -84,7 +84,8 @@ export default function ChapterRow({ c }: { c: Chapter }) {
   return (
     <div className="chap" id={`ch-${c.id}`}>
       <div className="chap-h">
-        <h3><b>{c.who},</b> <span>{c.role}</span></h3>
+        <h3 className="sr">{c.who}, {c.role}</h3>
+        <p className="chap-n" aria-hidden="true">{at + 1} of {c.slides.length}</p>
         <div className="chap-nav">
           <button type="button" aria-label={`Previous in ${c.who}`} onClick={() => go(at - 1)} disabled={at === 0}>
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>

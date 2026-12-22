@@ -8,12 +8,13 @@
 #menu,#sheet{display:none!important}
 
 /* ---------- chapters ---------- */
-.chap{margin-top:40px}
+.chap{margin-top:28px}
 .chap+.chap{margin-top:96px}
 .chap-h{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(var(--c2),100% - 2*var(--pad));margin:0 auto 18px}
 .chap-h h3{font:400 17px/1.35 var(--f);letter-spacing:-.005em;color:var(--ink-3)}
 .chap-h h3 b{font-weight:500;color:var(--ink)}
 .chap-nav{display:flex;gap:6px}
+.chap-n{font:400 14px/1 var(--f);color:var(--ink-3);font-variant-numeric:tabular-nums}
 .chap-nav button{all:unset;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--ink);background:var(--paper-2);transition:background .2s,opacity .2s,scale .16s var(--out)}
 .chap-nav button:hover{background:var(--rule)}.chap-nav button:active{scale:.94}
 .chap-nav button:disabled{opacity:.3;cursor:default}
@@ -130,7 +131,7 @@
 .stack-t{color:var(--ink-2)}.stack-s{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 .stack-c{display:block;width:100%;height:260px;cursor:pointer;touch-action:manipulation}
 .stack-c:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:22px}
-.end2-foot{width:min(var(--c2),100% - 2*var(--pad));margin:0 auto;padding:28px 0 120px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--ink-3);font-size:13px}
+.end2-foot{width:min(var(--c2),100% - 2*var(--pad));margin:0 auto;padding:28px 0 calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--ink-3);font-size:13px}
 .end2-foot p,.end2-foot a{color:var(--ink-3)}
 
 /* ---------- dock ---------- */
@@ -138,6 +139,8 @@
   background:var(--nav);-webkit-backdrop-filter:saturate(120%) blur(24px);backdrop-filter:saturate(120%) blur(24px);
   box-shadow:inset 0 0 0 1px var(--line),0 12px 32px -14px var(--shade);animation:dockin .7s var(--out) .2s both}
 @keyframes dockin{from{opacity:0;translate:-50% 24px}}
+.dock{transition:opacity .4s var(--out),translate .5s var(--out)}
+.dock.hide{opacity:0;translate:-50% 24px;pointer-events:none}
 .dock a,.dock button{all:unset;cursor:pointer;position:relative;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:99px;
   color:var(--ink-3);font:500 14px/1 var(--f);transition:color .2s,background .2s,padding .45s var(--out),scale .15s var(--out)}
 .dock a:hover,.dock button:hover{color:var(--ink)}

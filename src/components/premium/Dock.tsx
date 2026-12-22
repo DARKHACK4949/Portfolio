@@ -13,6 +13,7 @@ const TICKS = 26;
 
 export default function Dock({ mode, next, page }: { mode: 'home' | 'case'; next?: { href: string; name: string }; page?: 'playground' }) {
   const [small, setSmall] = useState(false);
+  const [hide, setHide] = useState(mode === 'home' && !page);
   const [p, setP] = useState(0);
   const [here, setHere] = useState(page || 'work');
   const raf = useRef(0);
@@ -23,6 +24,8 @@ export default function Dock({ mode, next, page }: { mode: 'home' | 'case'; next
       raf.current = 0;
       const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
       setSmall(y > innerHeight * 0.9);
+      /* on the homepage the hero has the stage to itself; the dock arrives once you start reading */
+      if (mode === 'home' && !page) setHide(y < innerHeight * 0.55);
       setP(max > 0 ? Math.min(1, y / max) : 0);
       if (mode === 'home' && !page) {
         let cur = 'work';
@@ -63,7 +66,7 @@ export default function Dock({ mode, next, page }: { mode: 'home' | 'case'; next
     );
 
   return (
-    <nav className={`dock home${small ? ' small' : ''}`} aria-label="Sections">
+    <nav className={`dock home${small ? ' small' : ''}${hide ? ' hide' : ''}`} aria-label="Sections">
       {(['work', 'playground', 'about'] as const).map((id) => (
         <a key={id} href={id === 'playground' && page ? '/playground' : `/#${id}`} onClick={jump(id)} className={here === id ? 'on' : ''} aria-current={here === id ? 'true' : undefined} data-tip={id[0].toUpperCase() + id.slice(1)}>
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{ICON[id]}</g></svg>
