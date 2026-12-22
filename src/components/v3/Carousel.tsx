@@ -55,7 +55,7 @@ export default function Carousel({ c, label, role }: { c: Chapter; label: string
           /* passed: the right edge swings away from you and the card settles, smaller and set back,
              into a stack left of the column, newest on top (measured from David's rows) */
           const q = Math.min(1, -p), beyond = Math.max(0, -p - 1), e = 1 - Math.pow(1 - q, 3);
-          const sl = s.offsetLeft - x0, pin = L - 0.33 * W - 24 - beyond * 20;
+          const sl = s.offsetLeft - x0, pin = L - 0.33 * W - 24 + Math.min(beyond, 1) * 56 - Math.max(0, beyond - 1) * 24;
           const tx = sl < pin ? pin - sl : 0;
           card.style.transformOrigin = '0 50%';
           card.style.transform = `perspective(1400px) translate3d(${tx.toFixed(1)}px,0,${(-110 * e).toFixed(1)}px) rotateY(${(46 * e).toFixed(2)}deg)`;
