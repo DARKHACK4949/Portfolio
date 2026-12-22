@@ -3,7 +3,6 @@ import { CHAPTERS } from '@/data/chapters';
 import ChapterRow from '@/components/premium/Chapter';
 import Dock from '@/components/premium/Dock';
 import PlayPile from '@/components/premium/PlayPile';
-import Stack from '@/components/premium/Stack';
 import { Bar, Sheet, FilmDialog, InspectOverlay } from '@/components/Chrome';
 import HomeEffects from '@/components/HomeEffects';
 import { PRELOAD_DECIDE, PRELOAD_RUN } from '@/lib/preloader-inline';
@@ -94,7 +93,7 @@ export default function Home() {
     <div className="end2-in">
       <div className="end2-l">
         <h2 id="c-h">Let's get connected</h2>
-        <p>Building something that has to hold up? Copy my email, or stack a wall below and send me your score.</p>
+        <p>Building something that has to hold up? Copy my email and say hello.</p>
         <button className="end-mail" id="mail" aria-label="Copy email address sanyamsharma4978@gmail.com">sanyamsharma4978@<wbr />gmail.com</button>
         <p className="end-hint" id="hint" aria-live="polite">Click to copy</p>
       </div>
@@ -105,7 +104,6 @@ export default function Home() {
         <li><a href="#about">About</a></li>
       </ul>
     </div>
-    <Stack />
     <footer className="end-foot end2-foot"><p>© 2026 Sanyam Sharma · <span id="clock2">daytime</span> in Chandigarh</p><p className="colo">Set in Instrument Sans on an 8px grid. <button type="button" data-ins aria-pressed="false">See how it's built</button><span className="ins-key"> or press G</span>.</p><a className="ln" href="#top" id="totop">Back to top</a></footer>
   </section>
 </main>

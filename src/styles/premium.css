@@ -1,8 +1,8 @@
-/* ===== Work chapters, dock, Playground, the footer sheet and its game =====
+/* ===== Work chapters, dock, Playground and the footer sheet =====
    Same tokens, tints and type as the rest of the site; only the presentation is new. */
 :root{--c2:var(--col);--edge:max(var(--pad),calc((100vw - var(--c2))/2));
-  --sheet:var(--card);--soft:var(--paper);--stone:#8E918F;--wood:#9A6B45;--ground:#DCDDD8}
-:root[data-theme=dark]{--stone:#6E7371;--wood:#8A5E3B;--ground:#23272B}
+  --sheet:var(--card);--soft:var(--paper);}
+
 
 /* hide the old top menu; the dock is the navigation now */
 #menu,#sheet{display:none!important}
@@ -115,7 +115,7 @@
 /* ---------- about: same content, more air ---------- */
 .about2{padding-top:clamp(80px,10vw,120px)}
 
-/* ---------- footer sheet with the wall game ---------- */
+/* ---------- footer sheet ---------- */
 .end2{position:relative;margin-top:clamp(80px,10vw,140px);background:var(--sheet);border-radius:32px 32px 0 0;
   box-shadow:0 -1px 0 var(--line),0 -30px 60px -40px rgba(16,20,28,.25);padding:clamp(56px,7vw,88px) 0 0}
 .end2-in{width:min(var(--c2),100% - 2*var(--pad));margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
@@ -126,12 +126,7 @@
 .end2 .end-hint{margin-top:8px;font-size:13px;color:var(--ink-3)}
 .end2-r{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:14px 24px;font:400 17px/1.3 var(--f)}
 .end2-r a{color:var(--ink-3);text-decoration:none;transition:color .2s}.end2-r a:hover{color:var(--ink)}
-.stack{width:min(var(--c2),100% - 2*var(--pad));margin:56px auto 0;border-radius:22px;background:var(--soft);overflow:hidden}
-.stack-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px 0;font:400 14px/1.4 var(--f)}
-.stack-t{color:var(--ink-2)}.stack-s{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
-.stack-c{display:block;width:100%;height:260px;cursor:pointer;touch-action:manipulation}
-.stack-c:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:22px}
-.end2-foot{width:min(var(--c2),100% - 2*var(--pad));margin:0 auto;padding:28px 0 calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--ink-3);font-size:13px}
+.end2-foot{width:min(var(--c2),100% - 2*var(--pad));margin:48px auto 0;padding:28px 0 calc(110px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--ink-3);font-size:13px}
 .end2-foot p,.end2-foot a{color:var(--ink-3)}
 
 /* ---------- dock ---------- */
@@ -167,7 +162,6 @@
   .ph-sys .ly{width:74%}
   .pp-stage{height:340px}
   .pp-t{width:calc(var(--w) * 1.7%)}
-  .stack-c{height:220px}
 }
 @media(prefers-reduced-motion:reduce){
   .sl,.sl-bg,.ph-shot,.pp-t{transition:none!important}
