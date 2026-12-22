@@ -48,7 +48,7 @@ export async function startHero3D(hero: HTMLElement, flat: HTMLCanvasElement) {
     const o = document.createElement('canvas'); o.width = W; o.height = H;
     const g = o.getContext('2d')!;
     const two = W < 760, lines = two ? ['Built in', 'layers'] : ['Built in layers'];
-    const font = (s: number) => `600 ${s}px "Instrument Sans", system-ui, sans-serif`;
+    const font = (s: number) => `600 ${s}px "Geist", system-ui, sans-serif`;
     g.textAlign = 'center'; g.font = font(100);
     const w = Math.max(...lines.map((l) => g.measureText(l).width));
     const pad = Math.min(64, Math.max(20, W * 0.05)), col = Math.min(1200, W - 2 * pad);
@@ -106,7 +106,7 @@ export async function startHero3D(hero: HTMLElement, flat: HTMLCanvasElement) {
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
-  await document.fonts?.load('600 100px "Instrument Sans"').catch(() => {});
+  await document.fonts?.load('600 100px "Geist"').catch(() => {});
   build();
   kick();
   gsap.to(st, { rise: 1, duration: 1.6, ease: 'none', delay: 0.1, onUpdate: () => { dirty = true; kick(); } });

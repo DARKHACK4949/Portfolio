@@ -6,6 +6,8 @@ import { Bar, Sheet, FilmDialog, InspectOverlay, Colophon } from '@/components/C
 import CaseEffects from '@/components/CaseEffects';
 import CaseDemo from '@/components/CaseDemos';
 import '@/styles/case.css';
+import '@/styles/v3.css';
+import Island from '@/components/v3/Island';
 
 /* Inside the homepage sheet: drop the page chrome, hand home links and Esc back to the sheet. */
 const IN_SHEET = `{if(self!==top&&/[?&]sheet/.test(location.search)){const R=document.documentElement;R.classList.add('in-sheet');const say=m=>parent.postMessage(m,location.origin);addEventListener('keydown',e=>{if(e.key==='Escape')say({sheet:'close'})});document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;const h=a.getAttribute('href');if(h==='/'||h.startsWith('/#')){e.preventDefault();say(h==='/'||h==='/#top'?{sheet:'close'}:{sheet:'home',to:h})}else if(h.startsWith('/work/')&&!h.includes('?')){e.preventDefault();location.href=h+'?sheet'}})}}`;
@@ -175,6 +177,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <FilmDialog />
       <InspectOverlay />
       <CaseEffects />
+      <Island page="case" />
     </>
   );
 }

@@ -136,7 +136,7 @@ function build(){
   const two=W<760,lines=two?['Built in','layers']:['Built in layers'];
   g.textBaseline='alphabetic';g.textAlign='center';g.fillStyle='#000';
   
-  const font=s=>`600 ${s}px "Instrument Sans", system-ui, sans-serif`;
+  const font=s=>`600 ${s}px "Geist", system-ui, sans-serif`;
   g.font=font(100);const w=Math.max(...lines.map(l=>g.measureText(l).width));
   const pad=Math.min(64,Math.max(20,W*.05)),col=Math.min(1200,W-2*pad);let fs=100*col/w;fs=Math.min(fs,H*(two?.26:.34));g.font=font(fs);
   const lh=fs*.92,total=lh*lines.length,base=H*.47-total/2+fs*.74;
@@ -172,7 +172,7 @@ if(fine&&!reduce){hero.addEventListener('pointermove',e=>{const b=hero.getBoundi
 if(!reduce){hero.addEventListener('click',e=>{if(settle>.05||e.target.closest('a,button'))return;const b=hero.getBoundingClientRect();rip.push({x:e.clientX-b.left,y:e.clientY-b.top,t:performance.now()});if(rip.length>3)rip.shift();kick()})}
 let rz;const start=()=>{build();t0=performance.now();kick();root.classList.add('ready')};
 addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{build();t0=-1e9;kick()},120)});
-(document.fonts?document.fonts.load('600 100px "Instrument Sans"').then(()=>document.fonts.ready):Promise.resolve()).then(()=>window.__plGate,()=>window.__plGate).then(start,start);
+(document.fonts?document.fonts.load('600 100px "Geist"').then(()=>document.fonts.ready):Promise.resolve()).then(()=>window.__plGate,()=>window.__plGate).then(start,start);
 
 /* smooth scroll + bar */
 let lenis=null;const bar=document.getElementById('bar');let last=0;
