@@ -52,12 +52,14 @@ export default function Carousel({ c, label, role }: { c: Chapter; label: string
           card.style.zIndex = String(100 - i);
           gather += W * (1 - sc);
         } else {
-          const q = Math.min(1, -p), beyond = Math.max(0, -p - 1);
-          const right = s.offsetLeft - x0 + W, pin = L - 24 - beyond * 18;
-          const tx = right < pin ? pin - right : 0;
-          card.style.transformOrigin = '100% 50%';
-          card.style.transform = `translate3d(${tx.toFixed(1)}px,0,0) perspective(1400px) rotateY(${(-62 * q).toFixed(2)}deg) scale(${(1 - 0.1 * q).toFixed(4)})`;
-          card.style.opacity = Math.max(0, 1 - beyond * 0.34).toFixed(3);
+          /* passed: the right edge swings away from you and the card settles, smaller and set back,
+             into a stack left of the column, newest on top (measured from David's rows) */
+          const q = Math.min(1, -p), beyond = Math.max(0, -p - 1), e = 1 - Math.pow(1 - q, 3);
+          const sl = s.offsetLeft - x0, pin = L - 0.33 * W - 24 - beyond * 20;
+          const tx = sl < pin ? pin - sl : 0;
+          card.style.transformOrigin = '0 50%';
+          card.style.transform = `perspective(1400px) translate3d(${tx.toFixed(1)}px,0,${(-110 * e).toFixed(1)}px) rotateY(${(46 * e).toFixed(2)}deg)`;
+          card.style.opacity = Math.max(0, 1 - beyond * 0.4).toFixed(3);
           card.style.zIndex = String(i);
         }
       });
@@ -109,7 +111,7 @@ export default function Carousel({ c, label, role }: { c: Chapter; label: string
             const ext = !sl.slug;
             return (
               <div key={sl.name} className="cr-sl" style={{ width: widths[i], height: m.H }}>
-                <a href={href} className={`sl cr-c reel sh-${sl.shape}${i === at ? ' on' : ''}`} data-t={sl.t} draggable={false}
+                <a href={href} className={`sl cr-c reel sh-${sl.shape}${i === at ? ' on' : ''}${i < at ? ' past' : ''}`} tabIndex={i < at ? -1 : 0} data-t={sl.t} draggable={false}
                    {...(ext ? { target: '_blank', rel: 'noopener' } : {})}
                    aria-label={`${sl.name}, ${sl.kind.toLowerCase()}${ext ? ', opens in a new tab' : ''}`}
                    onClick={(e) => { if (drag.current.moved) { e.preventDefault(); drag.current.moved = false; return; } if (i !== at) { e.preventDefault(); go(i); } }}>
