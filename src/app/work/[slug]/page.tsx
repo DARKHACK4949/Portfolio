@@ -2,154 +2,93 @@ import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CASES, ORDER, type CaseStudy, type Media } from '@/data/cases';
-import { Bar, Sheet, FilmDialog, InspectOverlay, Colophon } from '@/components/Chrome';
-import CaseEffects from '@/components/CaseEffects';
-import '@/styles/case.css';
+import { CHAPTERS } from '@/data/chapters';
+import Island from '@/components/Island';
+import Footer from '@/components/Footer';
+import { Screen, Trio } from '@/components/Figs';
+import HeroFilm from '@/components/HeroFilm';
+import FilmButton from '@/components/FilmButton';
 
-/* A case study always opens at its start; only the back button keeps a scroll position. */
-const OPEN_AT_TOP = `{let nt='navigate';try{nt=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate'}catch(e){}if(nt!=='back_forward'){try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);addEventListener('pagehide',()=>{try{history.scrollRestoration='auto'}catch(e){}})}}`;
+/* Inside the homepage sheet: the sheet supplies the chrome, so the page hands home links and Esc back to it. */
+const IN_SHEET = `{if(self!==top&&/[?&]sheet/.test(location.search)){document.documentElement.classList.add('in-sheet');const say=m=>parent.postMessage(m,location.origin);addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.isl.open,dialog[open]'))say({sheet:'close'})});document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;const h=a.getAttribute('href');if(h==='/'||h.startsWith('/#')){e.preventDefault();say(h==='/'||h==='/#top'?{sheet:'close'}:{sheet:'home',to:h})}else if(h.startsWith('/work/')&&!h.includes('?')){e.preventDefault();location.replace(h+'?sheet')}else if(h==='/playground'||h==='/about'){e.preventDefault();top.location.href=h}})}}`;
 
-export function generateStaticParams() {
-  return ORDER.map((slug) => ({ slug }));
-}
+/* Opened straight from a link, or refreshed: go to the home page and let the project rise over it, with its grabber and its cross.
+   Search engines, and anyone without scripts, get this page as it is. ?full keeps it as a plain page. */
+const TO_SHEET = `if(self===top&&!/[?&](sheet|full)/.test(location.search)&&!/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)){var m=location.pathname.match(/^\\/work\\/([a-z0-9-]+)/);if(m){document.documentElement.style.visibility='hidden';location.replace('/?project='+m[1])}}`;
+
+export function generateStaticParams() { return ORDER.map((slug) => ({ slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const c = CASES[slug];
-  if (!c) return {};
-  const description = c.one.length > 180 ? c.one.slice(0, c.one.lastIndexOf(' ', 177)) + '…' : c.one;
-  const image = `/media/og/${slug}.jpg`;
-  return {
-    title: `${c.n} | Sanyam Sharma`,
-    description,
-    alternates: { canonical: `/work/${slug}` },
-    openGraph: { type: 'article', url: `https://sanyam.space/work/${slug}`, title: `${c.n}, a case study by Sanyam Sharma`, description, images: [image] },
-  };
+  return c ? { title: `${c.title || c.n} | Sanyam Sharma`, description: c.one.slice(0, 180) } : {};
 }
 
-function Figure({ m, name }: { m: Media; name: string }) {
-  if (m.t === 'web')
-    return (
-      <figure>
-        <div className="panel web">
-          <div className="win">
-            <div className="win-bar" aria-hidden="true"><i /><i /><i /><span>{name}</span></div>
-            <img src={m.src} alt={m.cap} loading="lazy" decoding="async" />
-          </div>
-        </div>
-        <figcaption>{m.cap}</figcaption>
-      </figure>
-    );
-  if (m.t === 'phones' && m.img)
-    return (
-      <figure>
-        <img className="shot" src={m.img} alt={m.cap} loading="lazy" decoding="async" />
-        <figcaption>{m.cap}</figcaption>
-      </figure>
-    );
-  if (m.t === 'phones')
-    return (
-      <figure>
-        <div className="panel phones">{(m.src || []).map((s) => <img key={s} src={s} alt="" loading="lazy" decoding="async" />)}</div>
-        <figcaption>{m.cap}</figcaption>
-      </figure>
-    );
-  return (
-    <figure>
-      <div className="panel slot">Add: {m.cap}</div>
-      <figcaption>{m.cap}</figcaption>
-    </figure>
-  );
+function Ink({ t }: { t: string }) {
+  return <>{t.split(/(\*\*[^*]+\*\*)/).map((x, i) => (x.startsWith('**') ? <b key={i}>{x.slice(2, -2)}</b> : x))}</>;
 }
 
-function Cover({ c }: { c: CaseStudy }) {
-  if (c.vid)
-    return (
-      <figure className="cs-cover vid">
-        <video src={c.vid} poster={c.poster} playsInline preload="metadata" aria-label={c.vidLabel || 'Explainer film'} />
-        <button className="vplay" type="button" aria-label={`Play the ${c.vidLabel || 'film'}`}>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
-          <span>Watch the explainer</span><em>1:29</em>
-        </button>
-      </figure>
-    );
-  if (c.mac)
-    return (
-      <figure className={`cs-cover dev${c.phone ? ' has-ph' : ''}`}>
-        <span className={`cv cv-mac${c.macDark ? ' duo' : ''}`}>
-          <img className={c.macDark ? 'th-l' : undefined} src={c.mac} alt="" decoding="async" fetchPriority="high" />
-          {c.macDark && <img className="th-d" src={c.macDark} alt="" decoding="async" fetchPriority="high" />}
-        </span>
-        {c.phone && (
-          <span className="cv cv-ph"><img src={c.phone} alt="" decoding="async" fetchPriority="high" /></span>
-        )}
-      </figure>
-    );
-  return <figure className="cs-cover">{c.cover && <img src={c.cover} alt="" decoding="async" fetchPriority="high" />}</figure>;
+function Fig({ m, name }: { m: Media; name: string }) {
+  if (m.t === 'web') return <figure className="fig"><Screen src={m.src!} cap={m.cap} /><figcaption>{m.cap}</figcaption></figure>;
+  if (m.t === 'phones') return <figure className="fig">{m.img ? <Trio src={m.img} cap={m.cap} /> : <div className="fig-ph">{(m.src || []).map((s) => <img key={s} src={s} alt="" loading="lazy" />)}</div>}<figcaption>{m.cap}</figcaption></figure>;
+  return <figure className="fig"><div className="fig-slot">{name}</div><figcaption>{m.cap}</figcaption></figure>;
+}
+
+function Hero({ c, slug }: { c: CaseStudy; slug: string }) {
+  const film = CHAPTERS.flatMap((x) => x.slides).find((x) => x.slug === slug)?.film; // the same film its card plays on the home page
+  if (film) return <HeroFilm src={`/media/films/${film}`} name={c.title || c.n} />;
+  if (!c.mac) return <figure className="hero-m">{c.cover ? <img src={c.cover} alt="" decoding="async" fetchPriority="high" /> : null}</figure>;
+  /* the devices stand in a lit space in the project's own colour, with room around them */
+  return <figure className="hero-m set" data-duo={c.phone ? '' : undefined} style={{ '--tint': c.tint } as CSSProperties}><img className="mac" src={c.mac} alt="" decoding="async" fetchPriority="high" />{c.phone && <img className="pho" src={c.phone} alt="" decoding="async" />}</figure>;
 }
 
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = CASES[slug];
   if (!c) notFound();
-  const i = ORDER.indexOf(slug);
-  const nextSlug = ORDER[(i + 1) % ORDER.length];
-  const next = CASES[nextSlug];
-  const backTo = ['psquare-ds', 'era'].includes(slug) ? 'foundation' : 'surface';
-
+  const i = ORDER.indexOf(slug), nextSlug = ORDER[(i + 1) % ORDER.length], next = CASES[nextSlug];
   return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: OPEN_AT_TOP }} />
-      <Bar home={false} />
-      <Sheet home={false} />
-      <main id="top" className="wrap cs" tabIndex={-1} data-slug={slug} style={{ '--tint': c.tint } as CSSProperties}>
-        <a className="cs-back" href={`/#${backTo}`} id="back">Back to work</a>
-        <h1>
-          {c.n.split(' ').map((w, k) => (
-            <span key={k}>
-              {k > 0 && ' '}
-              <span className="cs-wd"><span style={{ '--dl': `${(0.08 + k * 0.06).toFixed(2)}s` } as CSSProperties}>{w}</span></span>
-            </span>
-          ))}
-        </h1>
-        <p className="cs-one">{c.one}</p>
-        <dl className="cs-facts">
-          {c.facts.map(([t, d]) => (
-            <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
-          ))}
-        </dl>
-        {(c.film || c.link) && (
-          <div className="cs-acts">
-            {c.film && <button className="ln" type="button" id="playfilm" data-film={c.film}>Watch the film</button>}
-            {c.link && <a className="ln" href={c.link[0]} target="_blank" rel="noopener">{c.link[1]}</a>}
-          </div>
-        )}
-        <Cover c={c} />
-        {c.s.map((s) => (
-          <section className="cs-sec" key={s.h}>
-            <div className="cs-row">
-              <h2>{s.h}</h2>
-              <div>
-                {s.lead && <p className="lead">{s.lead}</p>}
-                {s.items && (
-                  <ul>{s.items.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ul>
-                )}
-                {s.note && <p className="note">{s.note}</p>}
-              </div>
-            </div>
-            {s.media && <div className="cs-media">{s.media.map((m) => <Figure key={m.cap} m={m} name={c.n} />)}</div>}
-          </section>
-        ))}
-        <a className="cs-next" href={`/work/${nextSlug}`}><span>Next</span><b>{next.n}</b></a>
-        <footer className="cs-foot">
-          <p>© 2026 Sanyam Sharma · Updated December 2026</p>
-          <Colophon />
-          <a className="ln" href="#top" id="totop">Back to top</a>
-        </footer>
-      </main>
-      <FilmDialog />
-      <InspectOverlay />
-      <CaseEffects />
-    </>
+    <div className="case-wrap">
+      <script dangerouslySetInnerHTML={{ __html: TO_SHEET }} />
+      <script dangerouslySetInnerHTML={{ __html: IN_SHEET }} />
+      <div className="sheet case-sheet">
+        <main id="main" className="case col">
+          <h1 className="h">{c.title || c.n}</h1>
+          <p className="case-by">{c.tag || `Case study · ${c.k}`}</p>
+          <Hero c={c} slug={slug} />
+          {(c.film || c.link) && <div className="hero-acts">
+            {c.film && <FilmButton src={c.film} />}
+            {c.link && <a className="film-btn" href={c.link[0]} target="_blank" rel="noopener">{c.link[1]}<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M6 14l8-8M7.5 6H14v6.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg></a>}
+          </div>}
+          <dl className="facts">
+            {c.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+          </dl>
+          {c.story ? c.story.map((b) => (
+            <section className="beat" key={b.h}>
+              {b.label && <p className="kick">{b.label}</p>}
+              <h2 className="h">{b.h}</h2>
+              <p><Ink t={b.b} /></p>
+              {b.done && <ul className="res">{b.done.map(([k, d]) => <li key={k}><b>{k}</b> {d}</li>)}</ul>}
+              {b.media?.map((m) => <Fig key={m.cap} m={m} name={c.n} />)}
+            </section>
+          )) : (
+            <>
+              <section className="beat"><p>{c.one}</p></section>
+              {c.s.map((s) => (
+                <section className="beat" key={s.h}>
+                  <h2 className="h">{s.h}</h2>
+                  {s.lead && <p>{s.lead}</p>}
+                  {s.items && <ul className="pts">{s.items.map(([t, d]) => <li key={t}><b>{t}.</b> {d}</li>)}</ul>}
+                  {s.media?.map((m) => <Fig key={m.cap} m={m} name={c.n} />)}
+                </section>
+              ))}
+            </>
+          )}
+          <a className="next" href={`/work/${nextSlug}`}><span>Next</span><b>{next.title || next.n}</b></a>
+        </main>
+      </div>
+      <Footer />
+      <Island page="case" />
+    </div>
   );
 }

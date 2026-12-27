@@ -1,6 +1,15 @@
 {
   "headers": [
     {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
       "source": "/fonts/(.*)",
       "headers": [
         {
@@ -10,11 +19,11 @@
       ]
     },
     {
-      "source": "/media/(.*)",
+      "source": "/media/(.*).pdf",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }
@@ -26,17 +35,17 @@
       "permanent": true
     },
     {
-      "source": "/project/tathasthu",
-      "destination": "/work/tathasthu",
-      "permanent": true
-    },
-    {
       "source": "/project/arcgrow",
       "destination": "/work/arcgrow",
       "permanent": true
     },
     {
       "source": "/project/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/work/tathasthu",
       "destination": "/",
       "permanent": false
     }
